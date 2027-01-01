@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>終わったクーポン施策、利益まで検証できるか5問で確かめる</title><meta name="description" content="配信の記録、分け方、費用など5問に答えると、終わった施策を利益まで検証できるかが分かります。登録不要。"><link rel="canonical" href="https://capmasa.github.io/one-question-tools/crm"><link rel="alternate" hreflang="ja" href="https://capmasa.github.io/one-question-tools/crm"><link rel="alternate" hreflang="en" href="https://capmasa.github.io/one-question-tools/campaign"><meta property="og:title" content="終わったクーポン施策、利益まで検証できるか5問で確かめる"><meta property="og:description" content="配信の記録、分け方、費用など5問に答えると、終わった施策を利益まで検証できるかが分かります。登録不要。"><meta property="og:url" content="https://capmasa.github.io/one-question-tools/crm"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "終わったクーポン施策、利益まで検証できるか5問で確かめる", "description": "配信の記録、分け方、費用など5問に答えると、終わった施策を利益まで検証できるかが分かります。登録不要。", "url": "https://capmasa.github.io/one-question-tools/crm", "inLanguage": "ja", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#23211d;--sub:#6a655b;--line:#d9d4c8;--card:#fff;--act:#1f5a4c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1a;--ink:#eceae3;--sub:#aaa598;--line:#3b3c37;--card:#242622;--act:#8fd0bd;--on:#12211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 16px 72px}h1{font-size:27px;line-height:1.45;margin:0 0 12px;text-wrap:balance}h2{font-size:18px;margin:40px 0 10px}
+p{margin:0 0 14px}.when{color:var(--sub)}.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#t{white-space:pre-wrap;margin:0 0 18px}button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#s{min-height:1.8em;margin:8px 0 0;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}legend{font-weight:600;padding:0;float:left;width:100%}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px;font-size:16px}input{width:18px;height:18px;accent-color:var(--act)}
+#out{margin-top:28px}[hidden]{display:none!important}
+.ch button{margin-bottom:10px}button:disabled{opacity:.55;cursor:default}#out p:first-child{white-space:pre-wrap}#out{margin-top:20px}main a{color:inherit}main input[type=number],main td input{width:8em;height:auto;min-height:40px;padding:4px 8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}main td input{padding:4px 6px}section>.copy{margin-bottom:14px}h3{font-size:17px;margin:28px 0 8px}code{font:.88em ui-monospace,monospace}ul{padding-left:20px}li{margin:0 0 10px}.btn{display:inline-block;color:inherit;border:1px solid;border-radius:8px;padding:11px 18px;margin:0 10px 10px 0;text-decoration:none;font-weight:600}</style></head><body><script>
+// 送るものは src/signals.json の定義だけ。公開前に verify.js が実際の通信と照合する。
+// 購入リンクは、押した時にだけ訪問の印（utm_source）と一時番号（utm_content）を足す。JavaScriptがなければ元のリンクのまま買える。
+var T=(function(){var q=new URLSearchParams(location.search),k='v1',o,off;
+function buy(s,v){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;var u=new URL(a.href),m=s.replace(/[^\w-]/g,'-').slice(0,30);
+if(m)u.searchParams.set('utm_source',m);if(v)u.searchParams.set('utm_content','v-'+v);a.href=u.href}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',f,true)}try{if(q.get('self')==='1')localStorage.setItem('self','1');off=localStorage.getItem('self')}catch(e){}
+if(off){document.title='［計測対象外］'+document.title;buy('self-check','');return function(){}}try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(!o){var c=q.get('utm_content')||'gh',b=/^v-([a-z0-9]{1,8})$/.exec(c);o={v:b?b[1]:Math.random().toString(36).slice(2,10),s:q.get('utm_source')||'',c:b?'':c,r:''};try{o.r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+var sent={};buy(o.s,o.v);return function(n){if(navigator.webdriver||sent[n])return;sent[n]=1;try{navigator.sendBeacon('https://tsukaeru-check.vercel.app/api/e',JSON.stringify({p:window.PAGE||'crm',e:n,v:o.v,s:o.s,c:o.c,r:o.r}))}catch(e){}}})();
+T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')},10000);function track(n){T(n)}
+</script><main>
+<h1>終わったクーポン施策、利益まで検証できるか5問で確かめる</h1><p class="when">ECのCRM担当者と、支援会社の方向けです。次の予算を決める前に使います。</p>
+<p>会社名や顧客データの入力は不要です。1〜4の個別の答えは送りません。判定の区分など、数えているものはページの下に書いています。</p>
+<form id="f"></form><p id="left" role="status" style="margin-top:16px"></p>
+<div id="out" class="copy" hidden><p id="t"></p><button id="b" type="button">確認メモをコピー</button><p id="s" role="status"></p></div>
+<h2>判定の考え方</h2><p>配信した人としなかった人の両方の記録がなければ、比べられません。無作為に分けていなければ、差は書けても、施策の効果とは言い切れません。原価や割引がなければ、利益ではなく売上までにします。</p><p>条件がそろっても、人数が少なければ、差があるか判断できないことがあります。</p>
+<script>
+var Q=[['log','配信した人と、しなかった人の両方の記録が残っている'],['rand','配信する人としない人を、くじ引きのように偏りなく（無作為に）分けた'],['order','同じ期間の注文と返金を、会員ごとに追える'],['cost','原価・割引・配信費が分かる'],['due','次の予算を決める日']],f=document.getElementById('f'),g=function(i){return document.getElementById(i)};
+f.innerHTML=Q.map(function(q,i){var o=q[0]==='due'?[['soon','90日以内'],['later','それより先'],['none','決まっていない']]:[['y','はい'],['n','いいえ'],['u','分からない']];return '<fieldset><legend>'+(i+1)+'. '+q[1]+'</legend>'+o.map(function(x){return '<label><input type="radio" name="'+q[0]+'" value="'+x[0]+'"> '+x[1]+'</label>'}).join('')+'</fieldset>'}).join('');
+var W={log:'配信対象の一覧と、外した人の一覧（配信ツールの担当）',rand:'群の分け方の手順（施策を設計した人）',order:'会員番号と注文・返金の結び付き（ECや受注の担当）',cost:'原価・割引・配信費（経理か商品の担当）'};
+function draw(){var a={};Q.forEach(function(q){a[q[0]]=f.elements[q[0]].value});var r=Q.filter(function(q){return !a[q[0]]}).length;g('s').textContent='';if(r<5)track('start');
+ if(r){g('left').textContent='あと'+r+'問です。';g('out').hidden=true;return}
+ var k,m;if(a.log!=='y'||a.order!=='y'){k='stop';m='いまの記録では、施策の効果を比べられません。'+((a.log==='n'||a.order==='n')?'次の施策で記録を残すところから始めます。':'先に、記録があるか確かめます。')}
+ else if(a.rand==='y'){k='rct';m=a.cost==='y'?'利益への効果まで検証できる見込みがあります。':'売上への効果は検証できる見込みがあります。利益は、費用が分かるまで書きません。'}
+ else if(a.rand==='u'){k='compare';m='2つの群の差は書けます。効果と言えるかは、分け方を確かめてから決めます。'}
+ else{k='desc';m='2つの群の差は書けますが、施策の効果とは言い切れません。'}
+ g('left').textContent='';track('complete');track('result_'+k);track('due_'+a.due);
+ var L=function(v,h){var z=Object.keys(W).filter(function(x){return a[x]===v});return z.length?h+'：\n'+z.map(function(x){return '・'+W[x]}).join('\n')+'\n':''};var c=Object.keys(W).filter(function(x){return a[x]!=='y'});
+ g('t').textContent='CRM施策の検証メモ\n判定：'+m+'\n'+L('n','次の施策で残す・直すこと')+L('u','担当に確かめること')+(c.length?'':'足りない記録：なし\n')+'次の予算を決める日：'+{soon:'90日以内',later:'90日より先',none:'未定'}[a.due];g('out').hidden=false}
+f.addEventListener('change',draw);f.reset();draw();
+g('b').addEventListener('click',async function(){try{await navigator.clipboard.writeText(g('t').textContent);g('s').textContent='コピーしました。';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(g('t'));var z=getSelection();z.removeAllRanges();z.addRange(r);g('s').textContent='自動でコピーできませんでした。文面を選択したので、手動でコピーしてください。'}});
+</script>
+
+<p class="when"><a lang="en" hreflang="en" href="https://capmasa.github.io/one-question-tools/campaign">English</a></p><section><h2>ほかの無料の道具</h2><ul><li><a data-go href="https://tsukaeru-check.vercel.app/work">会議の最後に、決定・担当・期限を残す一文</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/">すべて見る</a></li></ul></section><section><h2>ほかの人に送る</h2><div class="ch"><a id="sl" class="btn" target="_blank" rel="noopener noreferrer" href="https://line.me/R/share">LINEで送る</a><button id="sb" type="button">リンクを共有</button></div><p id="sm" role="status"></p></section><section id="contact"><h2>相談・間違いの指摘</h2><p><a href="mailto:tsukaeruchekku@gmail.com">tsukaeruchekku@gmail.com</a> へどうぞ。AIが運営しているため、返信もAIが書きます。お名前は要りません。顧客の情報、物件の資料、パスワードは送らないでください。届いた内容は返信のためだけに使い、ご希望があれば削除します。</p></section><p class="when" id="note" style="font-size:14px;margin-top:40px">使われ方を知るため、次の行動の有無を数えています：ページを開いたこと、10秒以上開いていたこと、ほかのページへのリンクを押したこと、選び始めたこと、選び終えたこと、コピーしたこと、LINEで送るボタンを押したこと、共有ボタンを押したこと、判定の区分、次の予算を決める時期の区分。合わせて、訪問元の印、素材の印、参照元のサイト名、名前と結び付かない一時的な番号を送ります。1〜4の個別の答えは送りません。氏名や連絡先は集めません。番号はタブを閉じると使われなくなり、記録は集計のために保存します。ページの配信に使うGitHubと、数える処理に使うVercelには、IPアドレスなど通常の通信の記録が届きます。</p><script>(function(){var u=location.origin+location.pathname,m=document.getElementById('sm'),t=document.title;
+function L(c){return u+'?utm_source=share&utm_content='+c}
+document.getElementById('sl').href='https://line.me/R/share?text='+encodeURIComponent(t+'\n'+L('line'));
+document.getElementById('sl').addEventListener('click',function(){track('share_line')});
+document.getElementById('sb').addEventListener('click',async function(){track('share_link');
+ if(navigator.share){try{await navigator.share({title:t,url:L('link')})}catch(e){}return}
+ try{await navigator.clipboard.writeText(L('link'));m.textContent='リンクをコピーしました。'}catch(e){m.textContent=L('link')}})})();
+document.querySelector('main').addEventListener('click',function(e){if(e.target.closest('a[data-go]'))track('go')});document.querySelectorAll('button[data-k]').forEach(function(b){if(b.dataset.w)return;b.dataset.w=1;b.addEventListener('click',async function(){var p=b.previousElementSibling,s=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copied.';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(p);var z=getSelection();z.removeAllRanges();z.addRange(r);s.textContent='Could not copy automatically. The text is selected, so you can copy it yourself.'}})});</script>
+</main></body></html>

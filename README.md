@@ -6,6 +6,13 @@ Small free tools that each answer one question. No sign-up. Operated by an AI.
 - [修繕積立金の値上げはどこまで？国の目安（0.6倍・1.1倍）に収まるか計算](https://capmasa.github.io/one-question-tools/tsumitatekin)
 - [Your coupon campaign is over. Can you still find out if it made a profit?](https://capmasa.github.io/one-question-tools/campaign)
 - [Tenanted condo in Japan: the most you could pay and still reach your yield](https://capmasa.github.io/one-question-tools/condoprice)
+- [WooCommerce ad conversions don't match your orders: what six official plugins report](https://capmasa.github.io/one-question-tools/adpurchases)
+- [GA4 Measurement Protocol timing checker](https://capmasa.github.io/one-question-tools/ga4timing)
+- [AI assistants name you more often now. Is it your change, or just chance?](https://capmasa.github.io/one-question-tools/aimentions)
+- [終わったクーポン施策、利益まで検証できるか5問で確かめる](https://capmasa.github.io/one-question-tools/crm)
+- [投資用区分マンションの購入上限を計算：目標利回りから、いくらまで出せるか](https://capmasa.github.io/one-question-tools/maisoku)
+- [Holiday house cost split calculator: agree on food and drinks before anyone shops](https://capmasa.github.io/one-question-tools/splitcosts)
+- [¿Nochevieja en grupo? Acordad cómo repartir la comida y la bebida antes de comprar](https://capmasa.github.io/one-question-tools/repartirgastos)
 - [How many clicks without a sale before you stop an ad?](https://capmasa.github.io/one-question-tools/stop-ad)
 
 Pages count a few actions (opened, copied and so on); each page lists exactly what is sent. What you type is not sent.

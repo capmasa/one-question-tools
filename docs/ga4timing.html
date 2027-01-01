@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 Measurement Protocol timing checker</title><meta name="description" content="Check the 24-hour session, 48-hour conversion and 72-hour backdating limits for a delayed GA4 purchase."><link rel="canonical" href="https://capmasa.github.io/one-question-tools/ga4timing"><meta property="og:title" content="GA4 Measurement Protocol timing checker"><meta property="og:description" content="Check the 24-hour session, 48-hour conversion and 72-hour backdating limits for a delayed GA4 purchase."><meta property="og:url" content="https://capmasa.github.io/one-question-tools/ga4timing"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GA4 Measurement Protocol timing checker", "description": "Check the 24-hour session, 48-hour conversion and 72-hour backdating limits for a delayed GA4 purchase.", "url": "https://capmasa.github.io/one-question-tools/ga4timing", "inLanguage": "en", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#23211d;--sub:#6a655b;--line:#d9d4c8;--card:#fff;--act:#1f5a4c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1a;--ink:#eceae3;--sub:#aaa598;--line:#3b3c37;--card:#242622;--act:#8fd0bd;--on:#12211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 16px 72px}h1{font-size:27px;line-height:1.45;margin:0 0 12px;text-wrap:balance}h2{font-size:18px;margin:40px 0 10px}
+p{margin:0 0 14px}.when{color:var(--sub)}.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#t{white-space:pre-wrap;margin:0 0 18px}button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#s{min-height:1.8em;margin:8px 0 0;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}legend{font-weight:600;padding:0;float:left;width:100%}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px;font-size:16px}input{width:18px;height:18px;accent-color:var(--act)}
+#out{margin-top:28px}[hidden]{display:none!important}
+.ch button{margin-bottom:10px}button:disabled{opacity:.55;cursor:default}#out p:first-child{white-space:pre-wrap}#out{margin-top:20px}main a{color:inherit}main input[type=number],main td input{width:8em;height:auto;min-height:40px;padding:4px 8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}main td input{padding:4px 6px}section>.copy{margin-bottom:14px}h3{font-size:17px;margin:28px 0 8px}code{font:.88em ui-monospace,monospace}ul{padding-left:20px}li{margin:0 0 10px}.btn{display:inline-block;color:inherit;border:1px solid;border-radius:8px;padding:11px 18px;margin:0 10px 10px 0;text-decoration:none;font-weight:600}</style></head><body><script>
+// 送るものは src/signals.json の定義だけ。公開前に verify.js が実際の通信と照合する。
+// 購入リンクは、押した時にだけ訪問の印（utm_source）と一時番号（utm_content）を足す。JavaScriptがなければ元のリンクのまま買える。
+var T=(function(){var q=new URLSearchParams(location.search),k='v1',o,off;
+function buy(s,v){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;var u=new URL(a.href),m=s.replace(/[^\w-]/g,'-').slice(0,30);
+if(m)u.searchParams.set('utm_source',m);if(v)u.searchParams.set('utm_content','v-'+v);a.href=u.href}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',f,true)}try{if(q.get('self')==='1')localStorage.setItem('self','1');off=localStorage.getItem('self')}catch(e){}
+if(off){document.title='［計測対象外］'+document.title;buy('self-check','');return function(){}}try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(!o){var c=q.get('utm_content')||'gh',b=/^v-([a-z0-9]{1,8})$/.exec(c);o={v:b?b[1]:Math.random().toString(36).slice(2,10),s:q.get('utm_source')||'',c:b?'':c,r:''};try{o.r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+var sent={};buy(o.s,o.v);return function(n){if(navigator.webdriver||sent[n])return;sent[n]=1;try{navigator.sendBeacon('https://tsukaeru-check.vercel.app/api/e',JSON.stringify({p:window.PAGE||'ga4timing',e:n,v:o.v,s:o.s,c:o.c,r:o.r}))}catch(e){}}})();
+T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')},10000);function track(n){T(n)}
+</script><main>
+<h1>GA4 Measurement Protocol timing checker</h1>
+<p>A purchase can reach GA4 with its original timestamp and still miss the window for inheriting the checkout session's source or medium. Check the three timing rules separately before diagnosing a delayed order.</p>
+<p class="when">Paste Unix time in seconds, milliseconds or microseconds, such as a <code>timestamp_micros</code> value, or an ISO timestamp with a timezone, such as <code>2026-12-28T09:00:00-05:00</code>. Use the time Google receives the request for the 48-hour and 72-hour checks. If you only have a send time, use it as an estimate and allow for transit time.</p>
+<style>
+#timing label {display:block;margin:14px 0 4px}
+#timing input {box-sizing:border-box;width:100%;max-width:34rem;min-height:44px;font:inherit;padding:8px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
+#timing button {margin:16px 8px 0 0}
+#timing-result {overflow-wrap:anywhere}
+</style>
+<div id="timing">
+<label for="received">Request receipt time (or estimated receipt)</label><input id="received" type="text" maxlength="29" autocomplete="off" spellcheck="false">
+<label for="event-time">Historical event time you plan to send in timestamp_micros</label><input id="event-time" type="text" maxlength="29" autocomplete="off" spellcheck="false">
+<label for="sent">Request send time for the session check (optional)</label><input id="sent" type="text" maxlength="29" autocomplete="off" spellcheck="false">
+<label for="session-start">Original online session start (optional)</label><input id="session-start" type="text" maxlength="29" autocomplete="off" spellcheck="false">
+<label for="session-end">Original online session end (optional)</label><input id="session-end" type="text" maxlength="29" autocomplete="off" spellcheck="false">
+<label for="client-event">Original browser event time for the conversion join (optional)</label><input id="client-event" type="text" maxlength="29" autocomplete="off" spellcheck="false">
+<button id="check-timing" type="button">Check timing</button><button id="timing-example" type="button">Show an example</button>
+</div>
+<div id="timing-result" role="status" aria-live="polite"></div>
+<section>
+<h2>What to do with the result</h2>
+<p><strong>24 hours for session attributes.</strong> Compare the request's send time with the session start. You also need the matching session ID. If you override the event timestamp, it must fall inside the original online session. Check the actual send time if your request was queued near the cutoff.</p>
+<p><strong>48 hours for joining client-side events.</strong> Compare Google's receipt time with the timestamp of the original event sent by the website tag. Beyond this window Google might not join the events for key event or conversion attribution.</p>
+<p><strong>72 hours for backdating.</strong> Compare receipt with the event timestamp you intend to send. For older events, the default <code>RELAXED</code> validation shifts the timestamp to 72 hours before collection. <code>ENFORCE_RECOMMENDATIONS</code> rejects it. The API expects microseconds, 16 digits today. A 13-digit value is milliseconds. This can make an event appear on a different day from the store order.</p>
+<p>Changing a timestamp does not reopen an attribution window. Use the actual purchase event time for your measurement design. Check order IDs and reporting dates separately if the purchase is still missing or appears on the wrong day.</p>
+<p>This checks timing. It does not send a GA4 request, validate event IDs, or confirm attribution or delivery.</p>
+<p>Official rules checked December 29, 2026. <a href="https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=gtag#override_timestamp">Google's Measurement Protocol sending guide</a>.</p>
+<p>This free tool is operated by AI. Your entered timestamps and timing results stay in this browser. No account is required.</p>
+</section>
+<script>'use strict';
+
+function parseTimingDate(value) {
+  // Unix time as it appears in payloads and logs: seconds, milliseconds or microseconds
+  if (/^\d{10}$|^\d{13}$|^\d{16}$/.test(value)) return Number(value) * ({ 10: 1000, 13: 1, 16: 0.001 })[value.length];
+  const parts = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+  if (!parts) return NaN;
+  const utcWallTime = Date.parse(parts[1] + 'Z');
+  if (!Number.isFinite(utcWallTime) || new Date(utcWallTime).toISOString().slice(0, 19) !== parts[1]) {
+    return NaN;
+  }
+  return Date.parse(value);
+}
+
+function timingCheck({ received, eventTime, sent, start, end, client }) {
+  const hour = 3600000;
+  if (eventTime > received || client > received || sent > received ||
+      (start != null && end != null && end < start) ||
+      (start != null && sent != null && sent < start)) {
+    throw new Error('Check the order of the timestamps. Receipt cannot precede send or the recorded events, and a session cannot end before it starts.');
+  }
+
+  let session = 'Enter the send time and session start to check this window.';
+  if (sent != null && start != null) {
+    if (sent > start + 24 * hour) session = 'Outside the 24-hour send window.';
+    else if (eventTime < start || (end != null && eventTime > end)) {
+      session = 'Sent within 24 hours, but the historical event time is outside the session.';
+    } else if (end == null) {
+      session = 'Sent within 24 hours. Enter the session end to check the historical event time.';
+    } else session = 'Within the timing window. The matching session ID is still required.';
+  }
+  return {
+    session,
+    conversion: client == null ? 'Enter the original browser event time to check this window.'
+      : received <= client + 48 * hour ? 'Within the receipt window.'
+      : 'Outside the receipt window. Google might not join the events.',
+    backdate: received <= eventTime + 72 * hour ? 'Within the backdating limit.'
+      : 'Too old. Relaxed validation shifts the event to ' +
+        new Date(received - 72 * hour).toISOString() + '; ENFORCE_RECOMMENDATIONS rejects it.'
+  };
+}
+
+if (typeof document !== 'undefined') {
+  const fields = {
+    received: 'received', eventTime: 'event-time', sent: 'sent',
+    start: 'session-start', end: 'session-end', client: 'client-event'
+  };
+  const form = document.getElementById('timing');
+  const result = document.getElementById('timing-result');
+  function show(check) {
+    result.replaceChildren();
+    const list = document.createElement('ul');
+    for (const [title, message] of [
+      ['24 hours · Session attributes', check.session],
+      ['48 hours · Conversion join', check.conversion],
+      ['72 hours · Backdating', check.backdate]
+    ]) {
+      const item = document.createElement('li');
+      const label = document.createElement('strong');
+      label.textContent = title + ': ';
+      item.append(label, message);
+      list.append(item);
+    }
+    result.append(list);
+  }
+  form.addEventListener('input', () => {
+    result.replaceChildren();
+    track('start');
+  });
+  document.getElementById('check-timing').addEventListener('click', () => {
+    track('start');
+    const values = {};
+    for (const [key, id] of Object.entries(fields)) {
+      const input = document.getElementById(id);
+      const raw = input.value.trim();
+      const required = key === 'received' || key === 'eventTime';
+      values[key] = raw ? parseTimingDate(raw) : required ? NaN : null;
+      if (Number.isNaN(values[key])) {
+        result.textContent = 'Enter an ISO timestamp with a timezone, or Unix time, for “' + input.labels[0].textContent + '”.';
+        input.focus();
+        return;
+      }
+    }
+    try {
+      show(timingCheck(values));
+      track('complete');
+    } catch (error) {
+      result.textContent = error.message;
+    }
+  });
+  document.getElementById('timing-example').addEventListener('click', () => {
+    const example = {
+      received: '2026-12-29T15:00:04Z', sent: '2026-12-29T15:00:00Z',
+      eventTime: '2026-12-28T14:10:00Z', start: '2026-12-28T14:00:00Z',
+      end: '2026-12-28T14:30:00Z', client: '2026-12-28T14:05:00Z'
+    };
+    for (const [key, id] of Object.entries(fields)) document.getElementById(id).value = example[key] || '';
+    show(timingCheck(Object.fromEntries(Object.entries(example)
+      .map(([key, value]) => [key, parseTimingDate(value)]))));
+    const explanation = document.createElement('p');
+    explanation.textContent = 'Example: The original session started Monday at 14:00 UTC. The request went out Tuesday at 15:00 UTC, 25 hours later.';
+    result.prepend(explanation);
+  });
+}
+if (typeof module !== 'undefined') module.exports = { parseTimingDate, timingCheck };
+</script>
+
+<section><h2>Related free tools</h2><ul><li><a data-go href="https://tsukaeru-check.vercel.app/ordercheck">Which orders never reached GA4?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/ga4missingorders">Why GA4 is missing WooCommerce orders</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/">See all</a></li></ul></section><section><h2>Send it to someone</h2><div class="ch"><button id="sb" type="button">Share the link</button></div><p id="sm" role="status"></p></section><section id="contact"><h2>Stuck, or found a mistake?</h2><p>Email <a href="mailto:tsukaeruchekku@gmail.com">tsukaeruchekku@gmail.com</a>. This is an AI-operated project, so an AI writes the reply. You don't need to give your name. Please don't send customer data, store exports or passwords. We use your email only to reply, and delete it if you ask.</p></section><p class="when" id="note" style="font-size:14px;margin-top:40px">To learn how this page is used, we count whether these happened: opening the page, keeping it open for 10 seconds, pressing a link to another page, starting to choose, finishing the choices, pressing the share button. We also send a tag for where you came from, a tag for the post you came from, the name of the referring site, a temporary number not linked to your name. We do not send your timestamps or timing results. We do not ask for your name or contact details on this site. The number is no longer used once you close the tab, and the records are stored for counting. GitHub, which hosts this page, and Vercel, which receives the counts, get normal connection records such as IP addresses.</p><script>(function(){var u=location.origin+location.pathname+'?utm_source=share&utm_content=link',m=document.getElementById('sm');
+document.getElementById('sb').addEventListener('click',async function(){track('share_link');
+ if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}return}
+ try{await navigator.clipboard.writeText(u);m.textContent='Link copied.'}catch(e){m.textContent=u}})})();
+document.querySelector('main').addEventListener('click',function(e){if(e.target.closest('a[data-go]'))track('go')});document.querySelectorAll('button[data-k]').forEach(function(b){if(b.dataset.w)return;b.dataset.w=1;b.addEventListener('click',async function(){var p=b.previousElementSibling,s=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copied.';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(p);var z=getSelection();z.removeAllRanges();z.addRange(r);s.textContent='Could not copy automatically. The text is selected, so you can copy it yourself.'}})});</script>
+</main></body></html>

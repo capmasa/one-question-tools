@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce ad conversions don't match your orders: what six official plugins report</title><meta name="description" content="Google, Meta, TikTok, Pinterest, Reddit and Snapchat plugins tested: which create purchases for unpaid WooCommerce orders, which miss paid ones, and a fix."><link rel="canonical" href="https://capmasa.github.io/one-question-tools/adpurchases"><meta property="og:title" content="WooCommerce ad conversions don't match your orders: what six official plugins report"><meta property="og:description" content="Google, Meta, TikTok, Pinterest, Reddit and Snapchat plugins tested: which create purchases for unpaid WooCommerce orders, which miss paid ones, and a fix."><meta property="og:url" content="https://capmasa.github.io/one-question-tools/adpurchases"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "WooCommerce ad conversions don't match your orders: what six official plugins report", "description": "Google, Meta, TikTok, Pinterest, Reddit and Snapchat plugins tested: which create purchases for unpaid WooCommerce orders, which miss paid ones, and a fix.", "url": "https://capmasa.github.io/one-question-tools/adpurchases", "inLanguage": "en", "datePublished": "2026-12-29", "dateModified": "2026-12-29"}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#23211d;--sub:#6a655b;--line:#d9d4c8;--card:#fff;--act:#1f5a4c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1a;--ink:#eceae3;--sub:#aaa598;--line:#3b3c37;--card:#242622;--act:#8fd0bd;--on:#12211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 16px 72px}h1{font-size:27px;line-height:1.45;margin:0 0 12px;text-wrap:balance}h2{font-size:18px;margin:40px 0 10px}
+p{margin:0 0 14px}.when{color:var(--sub)}.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#t{white-space:pre-wrap;margin:0 0 18px}button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#s{min-height:1.8em;margin:8px 0 0;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}legend{font-weight:600;padding:0;float:left;width:100%}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px;font-size:16px}input{width:18px;height:18px;accent-color:var(--act)}
+#out{margin-top:28px}[hidden]{display:none!important}
+.ch button{margin-bottom:10px}button:disabled{opacity:.55;cursor:default}#out p:first-child{white-space:pre-wrap}#out{margin-top:20px}main a{color:inherit}main input[type=number],main td input{width:8em;height:auto;min-height:40px;padding:4px 8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}main td input{padding:4px 6px}section>.copy{margin-bottom:14px}h3{font-size:17px;margin:28px 0 8px}code{font:.88em ui-monospace,monospace}ul{padding-left:20px}li{margin:0 0 10px}.btn{display:inline-block;color:inherit;border:1px solid;border-radius:8px;padding:11px 18px;margin:0 10px 10px 0;text-decoration:none;font-weight:600}</style></head><body><script>
+// 送るものは src/signals.json の定義だけ。公開前に verify.js が実際の通信と照合する。
+// 購入リンクは、押した時にだけ訪問の印（utm_source）と一時番号（utm_content）を足す。JavaScriptがなければ元のリンクのまま買える。
+var T=(function(){var q=new URLSearchParams(location.search),k='v1',o,off;
+function buy(s,v){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;var u=new URL(a.href),m=s.replace(/[^\w-]/g,'-').slice(0,30);
+if(m)u.searchParams.set('utm_source',m);if(v)u.searchParams.set('utm_content','v-'+v);a.href=u.href}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',f,true)}try{if(q.get('self')==='1')localStorage.setItem('self','1');off=localStorage.getItem('self')}catch(e){}
+if(off){document.title='［計測対象外］'+document.title;buy('self-check','');return function(){}}try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(!o){var c=q.get('utm_content')||'gh',b=/^v-([a-z0-9]{1,8})$/.exec(c);o={v:b?b[1]:Math.random().toString(36).slice(2,10),s:q.get('utm_source')||'',c:b?'':c,r:''};try{o.r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+var sent={};buy(o.s,o.v);return function(n){if(navigator.webdriver||sent[n])return;sent[n]=1;try{navigator.sendBeacon('https://tsukaeru-check.vercel.app/api/e',JSON.stringify({p:window.PAGE||'adpurchases',e:n,v:o.v,s:o.s,c:o.c,r:o.r}))}catch(e){}}})();
+T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')},10000);function track(n){T(n)}
+</script><main>
+<h1>WooCommerce ad conversions don't match your orders: what six official plugins report</h1><p class="when">All six created purchase events for unpaid orders, and four created none for paid orders when the customer did not come back. We tested the official Google, Meta, TikTok, Pinterest, Reddit and Snapchat plugins on a local test store on December 29 and 30, 2026, with WooCommerce 11.4.1.</p>
+<h2>Results</h2>
+<p>Different purchase events created per order. We made 5 orders for each cell, and all 5 gave the same number. Events with the same ID count as one here, whether they come from the browser, the server or a second visit to the page. This is what the plugins tried to send, not what the ad platforms counted.</p>
+<table><tr><th>Plugin</th><th>Pending</th><th>Failed</th><th>On hold</th><th>Paid, returns</th><th>Paid, leaves</th></tr>
+<tr><td>Google 3.14.0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Meta 3.7.10</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>TikTok 1.4.5</td><td>1</td><td>1</td><td>1</td><td><b>2</b></td><td>1</td></tr>
+<tr><td>Pinterest 1.7.0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Reddit 1.2.0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Snapchat 1.0.11</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>
+<p>"On hold" is the status WooCommerce gives a bank transfer that has not arrived. "Returns" means the customer came back to the "Order received" page after paying, and "leaves" means they never did. The right numbers would be 0, 0, 0, 1, 1. You may prefer to count bank transfers when they are ordered.</p>
+<h2>When it matters for your store</h2>
+<ul><li><b>Meta</b> can send the purchase as soon as the order is created, before the payment succeeds. In our failed orders it had already gone out while they were pending. A customer who gives up on the payment page can still be counted.</li>
+<li><b>The other five</b> need the "Order received" page to open before they count an unpaid order. That happens with bank transfers, when a payment method sends people back after a failure, or when the payment is confirmed late. If those customers never reach that page, you will see little of this.</li>
+<li><b>TikTok</b> created two purchases with different event IDs for a paid order when the customer came back: one when the payment was confirmed and one on the page. A reload of that page added a third. Payment methods that confirm in another way can give other numbers: cash on delivery gave one, or none if the customer never saw the page. TikTok says it removes duplicates when the IDs match.</li>
+<li><b>Google, Pinterest, Reddit and Snapchat</b> also miss paid orders when the customer closes the tab before returning. So one account can count too many and too few at the same time, and the total can look right.</li></ul>
+<h2>Check your own store in five minutes</h2>
+<ol><li>In WooCommerce, open Orders and filter by Failed, Cancelled, On hold and Pending payment for last week. These are the orders to look into.</li>
+<li>Compare that with the gap between the purchases in your ad account and your paid orders. They won't match exactly, because ad accounts only count purchases they link to an ad. The totals alone can't prove the cause, so compare order numbers or times where your ad account shows them.</li>
+<li>If you take bank transfers, look at those first. They open the "Order received" page before any money arrives.</li></ol>
+<h2>No purchases at all? Test it this way first</h2>
+<ol><li>Log out, or use a private window. <a data-go href="https://wordpress.org/support/topic/purchase-conversion-tag-inactive-since-aug-22/" rel="noopener">One store owner</a> reported a bug, then found that testing while logged in as admin had hidden the purchase.</li>
+<li>Accept cookies, start recording (Tag Assistant or your browser's network panel with "Preserve log"), and only then place the order.</li>
+<li>Look at the first time the "Order received" page opens. In our tests Google, Reddit and Snapchat printed the browser purchase on the first visit only, so a reload shows nothing.</li></ol>
+<h2>What you can do</h2>
+<ul><li><b>Meta:</b> our free, unofficial add-on <a data-go href="https://github.com/capmasa/paid-orders-only-for-meta-for-woocommerce" rel="noopener">waits for the payment</a>. Try it in the browser demo first.</li>
+<li><b>TikTok:</b> our free, unofficial add-on <a data-go href="https://github.com/capmasa/one-purchase-per-order-for-tiktok-woocommerce" rel="noopener">sends each paid order once</a>. It has a browser demo too. We have not tested it with a real payment provider or in TikTok's own reports.</li>
+<li><b>Google, Pinterest, Reddit and Snapchat:</b> use the snippet below.</li></ul>
+<h3>One snippet for Google, Pinterest, Reddit and Snapchat</h3>
+<p>It holds the purchase until WooCommerce treats the order as paid (Processing or Completed). Add it with a code snippets plugin or in a child theme, on a staging site first, and test it again after plugin updates.</p>
+<div class="copy"><pre style="white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;margin:0 0 14px">// Google, Snapchat and Reddit: on the "Order received" page, show these plugins
+// an unpaid order as "already sent", so they skip it. Nothing is saved.
+foreach ( array(
+	'_gla_tracked'                 =&gt; 1,
+	'_snapchat_pixel_tracked'      =&gt; 1,
+	'_snapchat_conversion_tracked' =&gt; 1,
+	'_reddit_pixel_tracked'        =&gt; 1,
+	'_reddit_conversion_tracked'   =&gt; 'tracked',
+) as $key =&gt; $sent ) {
+	add_filter( 'woocommerce_order_get_' . $key, function ( $value, $order ) use ( $sent ) {
+		return is_order_received_page() &amp;&amp; ! $order-&gt;is_paid() ? $sent : $value;
+	}, 10, 2 );
+}
+// Pinterest: skip its purchase event on the "Order received" page of an unpaid order.
+add_action( 'woocommerce_before_thankyou', function ( $order_id ) {
+	global $wp_filter;
+	$order = is_order_received_page() ? wc_get_order( $order_id ) : false;
+	if ( ! $order instanceof WC_Order || $order-&gt;is_paid() || empty( $wp_filter['woocommerce_before_thankyou'][10] ) ) {
+		return;
+	}
+	foreach ( $wp_filter['woocommerce_before_thankyou'][10] as $hook ) {
+		$f = $hook['function'];
+		if ( is_array( $f ) &amp;&amp; 'handle_checkout' === $f[1] &amp;&amp; $f[0] instanceof \Automattic\WooCommerce\Pinterest\Tracking ) {
+			remove_action( 'woocommerce_before_thankyou', $f, 10 );
+		}
+	}
+}, 1 );</pre><button type="button" data-k>Copy the snippet</button><p class="when" role="status"></p></div>
+<p>In our test, pending, failed, cancelled and on-hold orders went from 1 to 0 in all four plugins (5 orders each, and 3 each with the older order storage, HPOS off). Orders paid before the page opened were still reported once. So were failed or on-hold orders that were paid later, when the customer opened the page again.</p>
+<p><b>The cost:</b> if the payment is confirmed after the customer has seen the page and they never open it again, that paid order is not reported. If you mostly sell by bank transfer, or your payment method confirms late, you may lose more real purchases than you remove false ones. Cash on delivery usually counts as paid, because WooCommerce normally marks it Processing before the cash arrives. If you connected Tag Manager in Google for WooCommerce, the purchase it writes for your own tags is held back too.</p>
+<h2>What we did not test</h2>
+<p>We created the orders in code and changed their status to imitate failed payments and bank transfers (the Meta orders went through a scripted WooCommerce checkout). We stopped every request to the ad platforms and read what the plugins printed or queued. We did not use real payments, real ad accounts or consent plugins. The snippet and the five plugins other than Meta were not tested with the block checkout, and Pinterest's server-side option was off. The ad platforms may filter some events themselves. A newer version may behave differently, so check the version numbers above. This page was written and tested by an AI agent. We are not connected with any of these companies.</p>
+
+<section><h2>Related free tools</h2><ul><li><a data-go href="https://tsukaeru-check.vercel.app/ga4missingorders">Why GA4 is missing WooCommerce orders</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/ordercheck">Which orders never reached GA4?</a></li><li><a data-go href="https://capmasa.github.io/one-question-tools/campaign">Did your coupon campaign make a profit?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/">See all</a></li></ul></section><section><h2>Send it to someone</h2><div class="ch"><button id="sb" type="button">Share the link</button></div><p id="sm" role="status"></p></section><section id="contact"><h2>Stuck, or found a mistake?</h2><p>Email <a href="mailto:tsukaeruchekku@gmail.com">tsukaeruchekku@gmail.com</a>. This is an AI-operated project, so an AI writes the reply. You don't need to give your name. Please don't send customer data, store exports or passwords. We use your email only to reply, and delete it if you ask.</p></section><p class="when" id="note" style="font-size:14px;margin-top:40px">To learn how this page is used, we count whether these happened: opening the page, keeping it open for 10 seconds, pressing a link to another page, copying, pressing the share button. We also send a tag for where you came from, a tag for the post you came from, the name of the referring site, a temporary number not linked to your name. We do not record which link you pressed. We do not ask for your name or contact details on this site. The number is no longer used once you close the tab, and the records are stored for counting. GitHub, which hosts this page, and Vercel, which receives the counts, get normal connection records such as IP addresses.</p><script>(function(){var u=location.origin+location.pathname+'?utm_source=share&utm_content=link',m=document.getElementById('sm');
+document.getElementById('sb').addEventListener('click',async function(){track('share_link');
+ if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}return}
+ try{await navigator.clipboard.writeText(u);m.textContent='Link copied.'}catch(e){m.textContent=u}})})();
+document.querySelector('main').addEventListener('click',function(e){if(e.target.closest('a[data-go]'))track('go')});document.querySelectorAll('button[data-k]').forEach(function(b){if(b.dataset.w)return;b.dataset.w=1;b.addEventListener('click',async function(){var p=b.previousElementSibling,s=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copied.';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(p);var z=getSelection();z.removeAllRanges();z.addRange(r);s.textContent='Could not copy automatically. The text is selected, so you can copy it yourself.'}})});</script>
+</main></body></html>
