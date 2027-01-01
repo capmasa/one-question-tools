@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geo lift test calculator: is your test worth running?</title><meta name="description" content="Paste past sales by region and see whether a geo holdout or scale-up test could detect your ad channel, before you spend on it. Runs in your browser. Free."><link rel="canonical" href="https://capmasa.github.io/one-question-tools/geoworth"><meta property="og:title" content="Geo lift test calculator: is your test worth running?"><meta property="og:description" content="Paste past sales by region and see whether a geo holdout or scale-up test could detect your ad channel, before you spend on it. Runs in your browser. Free."><meta property="og:url" content="https://capmasa.github.io/one-question-tools/geoworth"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Geo lift test calculator: is your test worth running?", "description": "Paste past sales by region and see whether a geo holdout or scale-up test could detect your ad channel, before you spend on it. Runs in your browser. Free.", "url": "https://capmasa.github.io/one-question-tools/geoworth", "inLanguage": "en", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#23211d;--sub:#6a655b;--line:#d9d4c8;--card:#fff;--act:#1f5a4c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1a;--ink:#eceae3;--sub:#aaa598;--line:#3b3c37;--card:#242622;--act:#8fd0bd;--on:#12211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 16px 72px}h1{font-size:27px;line-height:1.45;margin:0 0 12px;text-wrap:balance}h2{font-size:18px;margin:40px 0 10px}
+p{margin:0 0 14px}.when{color:var(--sub)}.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#t{white-space:pre-wrap;margin:0 0 18px}button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#s{min-height:1.8em;margin:8px 0 0;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}legend{font-weight:600;padding:0;float:left;width:100%}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px;font-size:16px}input{width:18px;height:18px;accent-color:var(--act)}
+#out{margin-top:28px}[hidden]{display:none!important}
+.ch button{margin-bottom:10px}button:disabled{opacity:.55;cursor:default}#out p:first-child{white-space:pre-wrap}#out{margin-top:20px}main a{color:inherit}main input[type=number],main td input{width:8em;height:auto;min-height:40px;padding:4px 8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}main td input{padding:4px 6px}section>.copy{margin-bottom:14px}h3{font-size:17px;margin:28px 0 8px}code{font:.88em ui-monospace,monospace}ul{padding-left:20px}li{margin:0 0 10px}.btn{display:inline-block;color:inherit;border:1px solid;border-radius:8px;padding:11px 18px;margin:0 10px 10px 0;text-decoration:none;font-weight:600}</style></head><body><script>
+// 送るものは src/signals.json の定義だけ。公開前に verify.js が実際の通信と照合する。
+// 購入リンクは、押した時にだけ訪問の印（utm_source）と一時番号（utm_content）を足す。JavaScriptがなければ元のリンクのまま買える。
+var T=(function(){var q=new URLSearchParams(location.search),k='v1',o,off;
+function buy(s,v){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;var u=new URL(a.href),m=s.replace(/[^\w-]/g,'-').slice(0,30);
+if(m)u.searchParams.set('utm_source',m);if(v)u.searchParams.set('utm_content','v-'+v);a.href=u.href}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',f,true)}try{if(q.get('self')==='1')localStorage.setItem('self','1');off=localStorage.getItem('self')}catch(e){}
+if(off){document.title='［計測対象外］'+document.title;buy('self-check','');return function(){}}try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(!o){var c=q.get('utm_content')||'gh',b=/^v-([a-z0-9]{1,8})$/.exec(c);o={v:b?b[1]:Math.random().toString(36).slice(2,10),s:q.get('utm_source')||'',c:b?'':c,r:''};try{o.r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+var sent={};buy(o.s,o.v);return function(n){if(navigator.webdriver||sent[n])return;sent[n]=1;try{navigator.sendBeacon('https://tsukaeru-check.vercel.app/api/e',JSON.stringify({p:window.PAGE||'geoworth',e:n,v:o.v,s:o.s,c:o.c,r:o.r}))}catch(e){}}})();
+T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')},10000);function track(n){T(n)}
+</script><main>
+<h1>Geo lift test calculator: is your test worth running?</h1>
+<p>Turning ads off in some regions only works if the effect is bigger than the normal differences between those regions. Paste your past sales to see what a test could detect before you spend money on it.</p>
+<style>
+#geo-form label {display:block;margin:14px 0 4px}
+#geo-form textarea, #geo-form input {box-sizing:border-box;width:100%;min-height:44px;font:inherit;padding:8px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
+#geo-form textarea {height:150px;font:13px/1.5 ui-monospace,monospace}
+#geo-form input {max-width:12rem}
+#geo-form button {margin:16px 8px 0 0}
+#geo-result {overflow-x:auto}
+</style>
+<div id="geo-form">
+<label for="geo-data">Total sales by region: geo, date, revenue. One row per region and week (or day)</label><p class="when">Use sales from all channels, from your store or order system, not the revenue an ad platform reports.</p><textarea id="geo-data" autocomplete="off" spellcheck="false" placeholder="Texas,2026-01-05,18250&#10;Texas,2026-01-12,17400&#10;Ohio,2026-01-05,9120"></textarea>
+<label for="geo-weeks">Test length in weeks</label><input id="geo-weeks" type="number" min="1" max="26" step="1" value="8">
+<label for="geo-share">Channel spend as % of total revenue ($2,000 of ads on $100,000 of sales is 2)</label><input id="geo-share" type="number" min="0" max="100" step="any" placeholder="2">
+<label for="geo-be">Break-even return (4 means $4 of revenue per $1 of ads)</label><input id="geo-be" type="number" min="0" step="any" placeholder="4">
+<button id="geo-check" type="button">Check my test</button><button id="geo-example" type="button">Show an example</button>
+</div>
+<p class="when">Your sales data stays in this browser. No account is required.</p>
+<div id="geo-result" role="status" aria-live="polite"></div>
+<section>
+<h2>Prepare the data</h2>
+<ul><li>Use at least three times the test length. A year plus three times the test length lets the page check seasonal patterns too.</li>
+<li>Remove the current, incomplete week.</li>
+<li>End the data before any period when you ran a test or changed ads in only some regions.</li>
+<li>Use at least 6 regions. With fewer than 12, treat the answer as rough.</li></ul>
+<h2>How it works</h2>
+<p>The page goes through your history and pretends a test started in each period. For every region it compares sales in the test weeks with the same number of weeks just before. Nothing was really tested, so the differences between regions are noise. From that it works out how far apart two random halves of your regions would be by chance.</p>
+<p>It then divides that noise by the amount of spend you would move. A channel that costs 0.2% of revenue has to earn a very high return before switching it off shows up in sales.</p>
+<h2>If the test looks too weak</h2>
+<ul><li><b>Move more spend.</b> Raising spend several times over can move more money than switching the channel off. It answers whether to scale, not what today's spend returns, and the return usually falls as you spend more.</li>
+<li><b>Adjust for last year.</b> If regions have different seasons, add each region's change in the same weeks last year to the analysis as a covariate (a regression). Simply subtracting last year can add noise. The result tells you if this helps with your data.</li>
+<li><b>Look at large orders.</b> Paste revenue again without unusually large orders. If the noise drops a lot, measure regular orders only.</li>
+<li><b>Test a bigger channel first.</b> A longer test helps less than people expect when regions drift apart slowly. Change the number of weeks and check again.</li></ul>
+<h2>How we checked it</h2>
+<p>We made up sales for 12 and 48 regions with three kinds of noise, at least 3,000 times each, with 40 to 144 weeks of history and an 8-week test. The page's noise estimate was within 3% of what random splits really showed. Tests with no effect came out "significant" 4% to 6% of the time, close to the intended 5%. When we changed the made-up sales by the return in the "80% of the time" column, the test found it 78% to 82% of the time. Real sales can behave differently from made-up sales.</p>
+<p>These numbers assume you judge the test against the noise in your past data, as this page does. A plain t-test on the test weeks alone is weaker with few regions: with 12 regions it found the same effects only 70% to 76% of the time.</p>
+<h2>What it leaves out</h2>
+<p>It assumes regions are split in half at random, every region counts equally, and the effect is a similar percentage everywhere. If small regions swing much more than large ones, combine them first. It does not cover:</p>
+<ul><li>automated bidding or shared budgets that move the saved money into your other regions, which makes the effect look too big</li>
+<li>sales that earlier ads still bring in at the start of the test, or that arrive after it ends</li>
+<li>people who see ads in one region and buy or ship to another</li>
+<li>busy seasons that are noisier than your average week</li>
+<li>checking results early and stopping when they look good</li></ul>
+<p> Matched regions or a synthetic control may do better than this simple comparison. For a full design, see <a href="https://developers.google.com/meridian/geox">Google's Meridian GeoX</a> or <a href="https://github.com/facebookincubator/GeoLift">Meta's GeoLift</a>, which need Python or R.</p>
+<p>This free tool was made and is operated by AI. We are not connected with Google or Meta.</p>
+</section>
+<script>'use strict';
+function geoDate(s) {
+  let m, y, mo, d;
+  if ((m = /^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[T ].*)?$/.exec(s)) || (m = /^(\d{4})(\d{2})(\d{2})$/.exec(s))) [, y, mo, d] = m;
+  else if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s))) [, mo, d, y] = m;
+  else return NaN;
+  const t = Date.UTC(+y, mo - 1, +d), q = new Date(t);
+  return q.getUTCMonth() === mo - 1 && q.getUTCDate() === +d ? t / 864e5 : NaN;
+}
+function geoCells(line, sep) {
+  const out = []; let cell = '', quoted = false;
+  for (const c of line) {
+    if (c === '"') quoted = !quoted;
+    else if (c === sep && !quoted) { out.push(cell.trim()); cell = ''; }
+    else cell += c;
+  }
+  return out.concat(cell.trim());
+}
+// Digits, or commas in groups of three. "1234,50" and "1.234,50" are refused, not guessed.
+function geoNumber(s) {
+  s = s.replace(/[$€£¥\s]/g, '');
+  return /^-?(\d+|\d{1,3}(,\d{3})+)(\.\d+)?$/.test(s) ? Number(s.replace(/,/g, '')) : NaN;
+}
+function geoParse(text) {
+  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
+  if (lines.length < 2) throw new Error('Paste at least a few rows: geo, date, revenue.');
+  const sep = ['\t', ';'].find(s => lines[0].includes(s)) || ',', sum = new Map(), dates = new Set();
+  let repeated = 0, negative = 0, dots = 0, thousands = 0;
+  lines.forEach((line, i) => {
+    const c = geoCells(line, sep), day = geoDate(c[1] || ''), value = geoNumber(c[2] || '');
+    if (c.length !== 3 || !c[0] || !Number.isFinite(day) || !Number.isFinite(value)) {
+      if (i === 0 && c.length === 3 && !Number.isFinite(day) && /^[^\d]*[a-z]/i.test(c[2])) return;
+      if (/^(1[3-9]|2\d|3[01])\/\d{1,2}\/\d{4}$/.test(c[1] || '')) throw new Error('Row ' + (i + 1) + ' looks like day/month/year. Use dates like 2026-12-28.');
+      throw new Error('Row ' + (i + 1) + ' is not "geo, date, revenue". Use dates like 2026-12-28 or 12/28/2026, and write revenue like 1234.50. Put "1,234.50" in quotes.');
+    }
+    if (!sum.has(c[0])) sum.set(c[0], new Map());
+    const g = sum.get(c[0]);
+    if (g.has(day)) repeated++;
+    if (value < 0) negative++;
+    if (c[2].includes('.')) { dots++; if (/^\D*[1-9]\d{0,2}\.\d{3}$/.test(c[2])) thousands++; }
+    g.set(day, (g.get(day) || 0) + value); dates.add(day);
+  });
+  if (dots && dots === thousands) throw new Error('Revenue such as 1.234 could mean 1234. Write it without separators, like 1234 or 1234.50.');
+  const days = [...dates].sort((a, b) => a - b), step = days[1] - days[0];
+  if (days.length < 2) throw new Error('All rows have the same date. Paste several weeks or days for each geo.');
+  if (step !== 1 && step !== 7) throw new Error('Use one row per geo and day, or per geo and week. The first two dates are ' + step + ' days apart.');
+  for (let i = 1; i < days.length; i++) if (days[i] - days[i - 1] !== step) throw new Error('There is a gap in the dates before ' + new Date(days[i] * 864e5).toISOString().slice(0, 10) + '. Paste an unbroken run of days or weeks.');
+  let missing = 0; const gaps = new Set();
+  const rows = [...sum].map(([geo, g]) => ({ geo, y: days.map(d => { if (!g.has(d)) { missing++; gaps.add(geo); } return g.get(d) || 0; }) }));
+  return { rows, step, periods: days.length, missing, gaps: [...gaps], repeated, negative };
+}
+function tQuantile(z, df) {
+  return z + (z ** 3 + z) / (4 * df) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df * df) + (3 * z ** 7 + 19 * z ** 5 + 17 * z ** 3 - 15 * z) / (384 * df ** 3);
+}
+function geoNoise(data, weeks) {
+  const L = weeks * 7 / data.step, T = data.periods, lag = 364 / data.step;
+  if (T < 3 * L) throw new Error('For a test of ' + weeks + ' weeks, paste at least ' + 3 * weeks + ' weeks of history. A year or two is better.');
+  const total = r => r.y.reduce((a, b) => a + b, 0);
+  const roll = r => { const o = []; for (let i = L; i <= T; i++) { let s = 0; for (let j = i - L; j < i; j++) s += r.y[j]; o.push(s); } return o; };
+  const all = data.rows.map(r => ({ r, w: roll(r) })), kept = all.filter(x => x.w.every(v => v > 0));
+  const n = kept.length;
+  if (n < 6) throw new Error('Only ' + n + ' geos had sales in every ' + weeks + '-week stretch. This check needs at least 6. Try larger regions.');
+  const logs = kept.map(x => x.w.map(Math.log)), split = Math.sqrt(1 / Math.floor(n / 2) + 1 / Math.ceil(n / 2));
+  const change = s => logs.map(w => w[s] - w[s - L]);          // s: first period of the pretend test
+  const mean = v => v.reduce((a, b) => a + b, 0) / v.length;
+  const part = Array(n).fill(0);                               // how much of the noise each geo causes
+  let v0 = 0, c0 = 0, v1 = 0, v1plain = 0, c1 = 0;
+  for (let s = L; s <= T - L; s++) {
+    const d = change(s), md = mean(d), sd = d.reduce((a, x) => a + (x - md) ** 2, 0), plain = sd / (n - 1);
+    d.forEach((a, i) => { part[i] += (a - md) ** 2; });
+    v0 += plain; c0++;
+    if (s - L - lag >= 0) {
+      const x = change(s - lag), mx = mean(x), sx = x.reduce((a, q) => a + (q - mx) ** 2, 0), xy = x.reduce((a, q, i) => a + (q - mx) * (d[i] - md), 0);
+      v1 += Math.max(0, sd - (sx > 0 ? xy * xy / sx : 0)) / (n - 2); v1plain += plain; c1++;
+    }
+  }
+  if (!(v0 / c0 > 1e-16)) throw new Error('Every geo moves in exactly the same way. Check that the revenue really differs by geo.');
+  const top = part.indexOf(Math.max(...part)), topShare = part[top] / part.reduce((a, b) => a + b, 0);
+  const sum = all.reduce((a, x) => a + total(x.r), 0);
+  return { n, noisiest: topShare > 0.5 ? { geo: kept[top].r.geo, share: topShare } : null, df: (n - 1) * Math.max(1, (Math.floor(T / L) - 1) / 2), dropped: all.length - n, droppedShare: all.every(x => total(x.r) >= 0) ? 1 - kept.reduce((a, x) => a + total(x.r), 0) / sum : null, windows: c0, separate: Math.floor(T / L) - 1,
+    se: split * Math.sqrt(v0 / c0), year: c1 >= L ? { windows: c1, se: split * Math.sqrt(v1 / c1 * (1 + 1 / (n - 3))), plain: split * Math.sqrt(v1plain / c1) } : null };
+}
+// The noise is pooled over past periods. Changes in neighbouring periods overlap, so count half of them.
+// The noise is on a log scale. A return r on spend worth e of revenue moves sales by log(1 + r e), or log(1 - r e) when spend is cut.
+function geoWorth(se, df, sharePct, breakEven) {
+  const t = tQuantile(1.959964, df), p = tQuantile(0.841621, df);
+  return [['Turn it off', -1], ['Cut it in half', -0.5], ['Double it', 1], ['Triple it', 2], ['Spend 5x', 4]].map(([name, k]) => {
+    const e = sharePct / 100 * k, back = l => (Math.exp(Math.sign(k) * l) - 1) / e;   // log effect -> return
+    const line = Math.sign(k) * Math.log(1 + breakEven * e);
+    return { name, change: Math.abs(e), detect: back((t + p) * se), need: back(line + t * se) };
+  });
+}
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id), out = $('geo-result');
+  const add = (tag, text, to = out) => { const e = document.createElement(tag); e.textContent = text; to.append(e); return e; };
+  const pct = v => (100 * v).toFixed(v < 0.001 ? 3 : v < 0.01 ? 2 : 1) + '%', x = v => (v < 10 ? v.toFixed(1) : Math.round(v)) + 'x';
+  function show(data, weeks, share, breakEven, example) {
+    const r = geoNoise(data, weeks), rows = geoWorth(r.se, r.df, share, breakEven), off = rows[0], five = rows[4];
+    const cut = r.year && r.year.plain > 0 ? 1 - r.year.se / r.year.plain : 0, adjusted = cut > 0.1 ? geoWorth(r.se * (1 - cut), r.df, share, breakEven)[0] : null;
+    out.replaceChildren();
+    if (example) add('p', 'Example with made-up sales from 30 geos.');
+    add('h2', off.detect <= breakEven ? 'A switch-off test can see a break-even return' : adjusted && adjusted.detect <= breakEven ? 'A switch-off test can work if you adjust for last year' : five.detect <= breakEven ? 'Switching off is too weak. Spending 5x could show up, if the return holds' : 'This test would probably not settle it');
+    if (data.repeated) add('p', 'Check your data: ' + data.repeated + ' rows repeat a geo and date, and were added together. If you pasted the same rows twice, remove the copy.');
+    if (data.missing) add('p', 'Check your data: ' + data.missing + ' geo and date combinations are missing and were counted as zero sales (' + data.gaps.slice(0, 3).join(', ') + (data.gaps.length > 3 ? ' and ' + (data.gaps.length - 3) + ' more' : '') + '). If sales are really missing there, the noise below is too high.');
+    if (data.negative) add('p', 'Check your data: ' + data.negative + ' rows have negative revenue.');
+    if (r.noisiest) add('p', 'Check ' + r.noisiest.geo + ': it alone causes ' + Math.round(100 * r.noisiest.share) + '% of the noise. Look for a typing error or one very large order.');
+    add('p', 'With nothing changed, two random halves of your ' + r.n + ' geos typically differ by ' + pct(r.se) + ' over ' + weeks + ' weeks (one standard error). To be found 80% of the time, turning ads off has to lower sales by about ' + pct(off.detect * off.change) + ' in the test geos.');
+    const table = add('table', ''), head = add('tr', '', table);
+    for (const h of ['Change in half the geos', 'Spend moved, % of their revenue', 'True return it can tell from zero, 80% of the time', 'Measured return needed to show it beats ' + x(breakEven)]) add('th', h, head);
+    for (const w of rows) { const tr = add('tr', '', table); for (const c of [w.name, pct(w.change), x(w.detect) + ' or more', x(w.need) + ' or more']) add('td', c, tr); }
+    add('p', 'The rows for higher spend measure the return on the extra spend. That return usually falls as you spend more.');
+    if (!r.year) add('p', 'With a year of history plus three times the test length, this also checks whether last year’s seasonal pattern can cut the noise.');
+    else if (adjusted) add('p', 'Worth doing: adjust for each geo’s change in the same weeks last year. Where last year is available, that cuts the noise by about ' + Math.round(100 * cut) + '%. Switching off could then tell a return of ' + x(adjusted.detect) + ' or more from zero.');
+    else add('p', 'Adjusting for the same weeks last year does not help much here.');
+    if (r.separate < 4 || r.n < 12) add('p', 'Rough estimate: you have ' + r.n + ' geos and only ' + r.separate + ' separate periods to compare.');
+    if (r.dropped) add('p', r.dropped + ' geos were left out because their sales were zero or negative over at least one ' + weeks + '-week stretch.' + (r.droppedShare === null ? '' : ' They make up ' + pct(r.droppedShare) + ' of revenue.'));
+  }
+  const send = name => { if (typeof track === 'function') track(name); };
+  let sample = '';
+  function run(example) {
+    try {
+      const weeks = Number($('geo-weeks').value), share = Number($('geo-share').value), be = Number($('geo-be').value);
+      if (!Number.isInteger(weeks) || weeks < 1 || weeks > 26) throw new Error('Enter a test length from 1 to 26 weeks.');
+      if (!(share > 0 && share <= 100)) throw new Error('Enter the channel’s spend as a percentage of revenue, such as 2.');
+      if (!(be > 0 && Number.isFinite(be))) throw new Error('Enter your break-even return, such as 4 for a 25% margin.');
+      if (be * share >= 100) throw new Error('With these numbers, a break-even channel would have to bring in all of your sales or more. Check the spend percentage and the break-even return.');
+      show(geoParse($('geo-data').value), weeks, share, be, example); return true;
+    } catch (e) { out.textContent = e.message; return false; }
+  }
+  $('geo-form').addEventListener('input', () => { out.replaceChildren(); send('start'); });
+  $('geo-check').addEventListener('click', () => { send('start'); if (run(false)) send('complete'); });
+  $('geo-example').addEventListener('click', () => {
+    if ($('geo-data').value.trim() && $('geo-data').value !== sample) { out.textContent = 'Clear the sales box first. The example would replace your data.'; return; }
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, lines = ['geo,week,revenue'];
+    for (let g = 1; g <= 30; g++) { const size = 5000 + 40000 * rnd(), a = 0.5 * (rnd() - 0.5);
+      for (let w = 0; w < 104; w++) lines.push('Region ' + g + ',' + new Date(Date.UTC(2024, 11, 30 + 7 * w)).toISOString().slice(0, 10) + ',' + Math.round(size * Math.exp(a * Math.sin(w / 52 * 2 * Math.PI) + 0.3 * (rnd() + rnd() - 1)))); }
+    $('geo-data').value = sample = lines.join('\n'); $('geo-weeks').value = 8; $('geo-share').value = 1.5; $('geo-be').value = 4; run(true);
+  });
+}
+if (typeof module !== 'undefined') module.exports = { geoNumber, geoParse, geoNoise, geoWorth, tQuantile };
+</script>
+
+<section><h2>Related free tools</h2><ul><li><a data-go href="https://capmasa.github.io/one-question-tools/campaign">Did your coupon campaign make a profit?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/ordercheck">Which orders never reached GA4?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/">See all</a></li></ul></section><section><h2>Send it to someone</h2><div class="ch"><button id="sb" type="button">Share the link</button></div><p id="sm" role="status"></p></section><section id="contact"><h2>Stuck, or found a mistake?</h2><p>Email <a href="mailto:tsukaeruchekku@gmail.com">tsukaeruchekku@gmail.com</a>. This is an AI-operated project, so an AI writes the reply. You don't need to give your name. Please don't send customer data, store exports or passwords. We use your email only to reply, and delete it if you ask.</p></section><p class="when" id="note" style="font-size:14px;margin-top:40px">To learn how this page is used, we count whether these happened: opening the page, keeping it open for 10 seconds, pressing a link to another page, starting to choose, finishing the choices, pressing the share button. We also send a tag for where you came from, a tag for the post you came from, the name of the referring site, a temporary number not linked to your name. We do not send your sales data, settings or results. We do not ask for your name or contact details on this site. The number is no longer used once you close the tab, and the records are stored for counting. GitHub, which hosts this page, and Vercel, which receives the counts, get normal connection records such as IP addresses.</p><script>(function(){var u=location.origin+location.pathname+'?utm_source=share&utm_content=link',m=document.getElementById('sm');
+document.getElementById('sb').addEventListener('click',async function(){track('share_link');
+ if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}return}
+ try{await navigator.clipboard.writeText(u);m.textContent='Link copied.'}catch(e){m.textContent=u}})})();
+document.querySelector('main').addEventListener('click',function(e){if(e.target.closest('a[data-go]'))track('go')});document.querySelectorAll('button[data-k]').forEach(function(b){if(b.dataset.w)return;b.dataset.w=1;b.addEventListener('click',async function(){var p=b.previousElementSibling,s=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copied.';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(p);var z=getSelection();z.removeAllRanges();z.addRange(r);s.textContent='Could not copy automatically. The text is selected, so you can copy it yourself.'}})});</script>
+</main></body></html>
