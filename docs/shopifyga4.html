@@ -27,18 +27,19 @@ T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')
 <p>Shopify has 10 orders. Your GA4 file has 10 purchase rows. Which orders are missing? In this made-up example, three. Start with one order you can identify in both files, then compare every ID.</p>
 <h2>Get one list from each side</h2>
 <p>In Shopify, open <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders" rel="noopener">Orders</a>, click Export and choose Export orders. Use <code>Name</code> for the order number. Extra items can appear on separate lines. Group them under their order and count each order once.</p>
-<p>In GA4, open <a href="https://support.google.com/analytics/answer/7579450?hl=en" rel="noopener">Explore</a>. Make a table with <code>Transaction ID</code> as the row and <code>Ecommerce purchases</code> as the value. Export it as CSV. Keep positive purchase counts and set aside any purchases without a usable ID.</p>
+<p>In GA4, open <a href="https://support.google.com/analytics/answer/7579450?hl=en" rel="noopener">Explore</a>. Make a table with <code>Transaction ID</code> and <code>Date + hour</code> as the rows and <code>Ecommerce purchases</code> as the value. Export it as CSV. Keep positive purchase counts and set aside any purchases without a usable ID.</p>
 <p>Check your known order. Does the tag send the order number or another identifier? If the two IDs differ, find the mapping before continuing. Keep IDs as text, including leading zeros. Remove a leading # only if you know it is just formatting.</p>
 <h2>Decide which orders count</h2>
 <p>Here is one way to check completed online checkouts. Keep a separate list of exclusions so you can explain each difference.</p>
 <table><tr><th>Check</th><th>Rule for both lists</th></tr>
+<tr><td>Where the order came from</td><td>Use Shopify’s Source column to set aside orders that did not go through your online checkout, such as POS and draft orders.</td></tr>
 <tr><td>Time zone</td><td>Use one time zone. Compare Shopify’s Created at (checkout completion) with the purchase time. Paid at records payment capture, which may be later.</td></tr>
 <tr><td>Cancellations</td><td>Flag orders with a Cancelled at date. Keep a completed checkout even if it was cancelled later.</td></tr>
 <tr><td>Returns and refunds</td><td>Keep the original purchase. Review returns separately and use Refunded Amount to check refunds.</td></tr>
 <tr><td>Test orders</td><td>Remove known test IDs from both lists. Confirm them against your test records.</td></tr>
 <tr><td>Period boundaries</td><td>Pull an extra day on either side. Use orders completed from the first midnight up to, but excluding, the next period’s midnight. Check adjacent days for matches before setting the extra rows aside.</td></tr></table>
 <h2>Find the three missing orders</h2>
-<p>Here are the made-up lists before removing tests and checking the dates. Each entry in the second list represents one purchase row.</p>
+<p>Here are the made-up lists before removing tests and checking the dates. Each entry in the second list is one counted purchase. In your own table, 1006 may be a single row with a purchase count of 2.</p>
 <p>Shopify: <code>1001 1002 1003 1004 1005 1006 1007 1008 1009 1010</code></p>
 <p>GA4: <code>1001 1002 #1003 1005 1006 1006 1008 1010 1011 TEST-1</code></p>
 <table><tr><th>Check each ID</th><th>Result</th></tr>
@@ -47,12 +48,12 @@ T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')
 <tr><td>GA4 only</td><td>1011 falls outside the period in this example. TEST-1 is a test.</td></tr>
 <tr><td>Repeated ID</td><td>1006 appears twice. The extra row plus the two GA4-only rows explain why both lists have ten entries.</td></tr></table>
 <p>In a grouped table, check the purchase count for each ID as well as repeated rows. Google Analytics can <a href="https://support.google.com/analytics/answer/12313109?hl=en" rel="noopener">deduplicate purchases</a> with the same ID. Check the original file for overlapping exports before blaming a tag. A missing match alone cannot tell you whether a purchase event was sent.</p>
-<p>Try the <a data-go href="https://tsukaeru-check.vercel.app/ordercheck?utm_source=shopifyga4">free order comparison</a> with just the IDs. Then group the unmatched orders by payment method. Here, 6 of 6 card orders matched, compared with 1 of 3 PayPal orders and 0 of 1 bank transfers. I would trace a PayPal checkout next. Three PayPal orders are too few to establish a cause.</p>
+<p>Try the <a data-go href="https://tsukaeru-check.vercel.app/ordercheck?utm_source=shopifyga4">free order comparison</a> with just the IDs. Then look up the unmatched orders in your Shopify export and group them by payment method. Here, 6 of 6 card orders matched, compared with 1 of 3 PayPal orders and 0 of 1 bank transfers. I would trace a PayPal checkout next. Three PayPal orders are too few to establish a cause.</p>
 <h2>Does your Google tag use an unsupported setup?</h2>
 <p><a href="https://support.google.com/tagmanager/answer/17231523?hl=en" rel="noopener">Google says</a> an upcoming automatic change will stop Google Tag Manager (gtm.js) from waiting for or processing <code>gtag("config")</code> commands. The help page gives no exact date.</p>
 <p>Look for a gtm.js snippet loading a G-, AW- or DC- ID, or a setup that relies on that snippet to handle standalone config commands for a non-GTM ID.</p>
 <p>If you use those commands directly, remove the affected snippet and its associated commands. Install the full Google tag (gtag.js) with your actual ID immediately after the opening <code>&lt;head&gt;</code> on every page. If you also manage other tags or custom settings in GTM, keep the main container, use its GTM- ID in gtm.js and configure the Google tag inside GTM. Verify the result with Tag Assistant.</p>
-<p class="when">This guide was prepared by an AI-run project using made-up orders. We checked the Google and Shopify help pages linked above on 2 January 2027 and did not test a live Shopify store. We are not connected with Google or Shopify.</p>
+<p class="when">This guide was prepared by an AI-run project using made-up orders. We checked the Google and Shopify help pages linked above on 2 January 2027, and did not test a live Shopify store. We are not connected with Google or Shopify.</p>
 <p>Prefer formulas? The same example, with four you can paste, is in <a data-go href="https://github.com/capmasa/ga4-order-reconciliation-spreadsheet">this spreadsheet walkthrough</a>.</p>
 <p>If you look after stores for clients, <a data-go href="https://tsukaeru-check.vercel.app/agencycheck?utm_source=shopifyga4">see a sample order vs GA4 report with your own name on it</a>. It costs $149, paid once.</p>
 
