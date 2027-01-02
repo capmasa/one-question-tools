@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoLift found an effect? Check it if you had two holdout geos</title><meta name="description" content="GeoLift for Python gave false alarms in 25 of 200 no-effect tests with two holdout geos, against 7 of 200 for the placebo method. A check and a script for your data."><link rel="canonical" href="https://capmasa.github.io/one-question-tools/geolifttwogeos"><meta property="og:title" content="GeoLift found an effect? Check it if you had two holdout geos"><meta property="og:description" content="GeoLift for Python gave false alarms in 25 of 200 no-effect tests with two holdout geos, against 7 of 200 for the placebo method. A check and a script for your data."><meta property="og:url" content="https://capmasa.github.io/one-question-tools/geolifttwogeos"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GeoLift found an effect? Check it if you had two holdout geos", "description": "GeoLift for Python gave false alarms in 25 of 200 no-effect tests with two holdout geos, against 7 of 200 for the placebo method. A check and a script for your data.", "url": "https://capmasa.github.io/one-question-tools/geolifttwogeos", "inLanguage": "en", "datePublished": "2027-01-02", "dateModified": "2027-01-02"}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#23211d;--sub:#6a655b;--line:#d9d4c8;--card:#fff;--act:#1f5a4c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1a;--ink:#eceae3;--sub:#aaa598;--line:#3b3c37;--card:#242622;--act:#8fd0bd;--on:#12211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 16px 72px}h1{font-size:27px;line-height:1.45;margin:0 0 12px;text-wrap:balance}h2{font-size:18px;margin:40px 0 10px}
+p{margin:0 0 14px}.when{color:var(--sub)}.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#t{white-space:pre-wrap;margin:0 0 18px}button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#s{min-height:1.8em;margin:8px 0 0;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}legend{font-weight:600;padding:0;float:left;width:100%}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px;font-size:16px}input{width:18px;height:18px;accent-color:var(--act)}
+#out{margin-top:28px}[hidden]{display:none!important}
+.ch button{margin-bottom:10px}button:disabled{opacity:.55;cursor:default}#out p:first-child{white-space:pre-wrap}#out{margin-top:20px}main a{color:inherit}main input[type=number],main td input{width:8em;height:auto;min-height:40px;padding:4px 8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}main td input{padding:4px 6px}section>.copy{margin-bottom:14px}h3{font-size:17px;margin:28px 0 8px}code{font:.88em ui-monospace,monospace}ul{padding-left:20px}li{margin:0 0 10px}.btn{display:inline-block;color:inherit;border:1px solid;border-radius:8px;padding:11px 18px;margin:0 10px 10px 0;text-decoration:none;font-weight:600}</style></head><body><script>
+// 送るものは src/signals.json の定義だけ。公開前に verify.js が実際の通信と照合する。
+// 購入リンクは、押した時にだけ訪問の印（utm_source）と一時番号（utm_content）を足す。JavaScriptがなければ元のリンクのまま買える。
+var T=(function(){var q=new URLSearchParams(location.search),k='v1',o,off;
+function buy(s,v){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;var u=new URL(a.href),m=s.replace(/[^\w-]/g,'-').slice(0,30);
+if(m)u.searchParams.set('utm_source',m);if(v)u.searchParams.set('utm_content','v-'+v);a.href=u.href}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',f,true)}try{if(q.get('self')==='1')localStorage.setItem('self','1');off=localStorage.getItem('self')}catch(e){}
+if(off){document.title='［計測対象外］'+document.title;buy('self-check','');return function(){}}try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(!o){var c=q.get('utm_content')||'gh',b=/^v-([a-z0-9]{1,8})$/.exec(c);o={v:b?b[1]:Math.random().toString(36).slice(2,10),s:q.get('utm_source')||'',c:b?'':c,r:''};try{o.r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+var sent={};buy(o.s,o.v);return function(n){if(navigator.webdriver||sent[n])return;sent[n]=1;try{navigator.sendBeacon('https://tsukaeru-check.vercel.app/api/e',JSON.stringify({p:window.PAGE||'geolifttwogeos',e:n,v:o.v,s:o.s,c:o.c,r:o.r}))}catch(e){}}})();
+T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')},10000);function track(n){T(n)}
+</script><main>
+<h1>GeoLift found an effect? Check it if you had two holdout geos</h1><p class="when">With only two holdout geos, the new GeoLift for Python (1.0.1) reported an effect more often than it should when there was none. The package's placebo method did not. Tested on simulated data on December 30, 2026.</p>
+<h2>What we saw</h2>
+<p>We ran the analysis on simulated data with no effect at all. A 95% interval should then say "significant" about 5% of the time.</p>
+<table><tr><th>Holdout geos</th><th>Default</th><th>Placebo</th></tr>
+<tr><td><b>2</b></td><td><b>25 of 200 (12.5%)</b></td><td>7 of 200 (3.5%)</td></tr>
+<tr><td>3</td><td>10 of 150 (6.7%)</td><td>11 of 150 (7.3%)</td></tr>
+<tr><td>4</td><td>5 of 150 (3.3%)</td><td>7 of 150 (4.7%)</td></tr>
+<tr><td>6</td><td>5 of 150 (3.3%)</td><td>7 of 150 (4.7%)</td></tr>
+<tr><td>10</td><td>10 of 150 (6.7%)</td><td>8 of 150 (5.3%)</td></tr></table>
+<p>Number of tests that said "significant" with no effect. The data comes from GeoLift's own example generator: 25 geos, a 14-day test. Only two holdout geos stands out.</p>
+<p>With noisier data (about 20 orders per geo and day, a 28-day test, two holdout geos), the default gave 42 false alarms in 200 tests (21%) and the placebo 13 in 200 (6.5%).</p>
+<p>The placebo margin is wider: typically ±1.7% instead of ±1.4% on the example data, and ±9.9% instead of ±7.3% on the noisier data. That probably makes a small real effect easier to miss, which we did not test.</p>
+<p>The default method for two or more holdout geos is the cluster bootstrap. The other column is the placebo method that ships with the same package. Both looked at the same data.</p>
+<p>It happens in GeoLift's own Quickstart too. Take its example data and its two holdout geos, leave out the simulated lift, and the default reports -1.36% with a 95% interval of -2.33% to -0.40%. In a holdout test, that reads as "the ads work". The placebo interval is -3.62% to 0.89%.</p>
+<h2>What to do</h2>
+<ul><li><b>You have two holdout geos:</b> run the placebo method as well. If only the default says "significant", treat the result as undecided.</li>
+<li><b>You are still planning:</b> hold out at least three geos if you can. From three up, the default was no worse than the placebo method in our runs, but we tried only one kind of data.</li>
+<li><b>You have one holdout geo:</b> GeoLift already uses the placebo method.</li></ul>
+<p>This is for tests that turn ads off (<code>GO_DARK</code>). If your test turns ads on in a few geos (<code>LAUNCH</code>), count the geos that get the ads instead.</p>
+<p>Add this after your own analysis. Use the same data, settings and columns that you passed the first time.</p>
+<div class="copy"><pre style="white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;margin:0 0 14px">from geolift.scmtools import Placebo
+
+check = analyze_geo_study(
+    observed, settings, estimator=analysis.estimator, inference=[Placebo()],
+    exposed=ALL_OTHER_GEOS, **COLUMNS,
+)
+print(check)</pre><button type="button" data-k>Copy the check</button><p class="when" role="status"></p></div>
+<h2>Try it on your own data</h2>
+<p>Simulated data is not your data. This script takes days from before your real test, picks random holdout geos, and pretends a test ran. If nothing special happened in those weeks, most "significant" results are false alarms. It runs on your computer and sends nothing.</p>
+<div class="copy"><pre style="white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;margin:0 0 14px"># Fake tests: how often does GeoLift report an effect when nothing happened?
+# Use days BEFORE your real test. CSV columns: geo, date, value (one row per geo and day).
+import os, sys, warnings
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+from multiprocessing import Pool
+import numpy as np, pandas as pd
+from geolift import ALL_OTHER_GEOS, Intervention, SavedSettings, analyze_geo_study
+from geolift.scmtools import Placebo
+
+HOLDOUT_GEOS, TEST_DAYS, HISTORY_DAYS, FAKE_TESTS = 2, 14, 60, 60
+
+def fake_test(job):
+    warnings.filterwarnings("ignore")
+    df, seed = job
+    rng = np.random.default_rng(seed)
+    days, geos = sorted(df["date"].unique()), sorted(df["geo"].unique())
+    first = int(rng.integers(HISTORY_DAYS, len(days) - TEST_DAYS + 1))
+    window = days[first - HISTORY_DAYS : first + TEST_DAYS]
+    midnight = lambda day: pd.Timestamp(day).tz_localize("America/Los_Angeles").to_pydatetime()
+    settings = SavedSettings.from_holdout(
+        holdout_geos=sorted(rng.choice(geos, HOLDOUT_GEOS, replace=False).tolist()),
+        start_time=midnight(days[first]),
+        end_time=midnight(pd.Timestamp(window[-1]) + pd.Timedelta(days=1)),
+        intervention=Intervention.GO_DARK)
+    args = dict(exposed=ALL_OTHER_GEOS, outcome_var="value", geo_var="geo", date_var="date")
+    panel = df[df["date"].isin(window)]
+    default = analyze_geo_study(panel, settings, **args)
+    placebo = analyze_geo_study(panel, settings, estimator=default.estimator,
+                                inference=[Placebo()], **args)
+    return [(r.result.is_significant, (r.result.relative_upper_ci - r.result.relative_lower_ci) / 2)
+            for r in (default, placebo)]
+
+if __name__ == "__main__":
+    data = pd.read_csv(sys.argv[1], dtype={"geo": str}, parse_dates=["date"])
+    need = HISTORY_DAYS + TEST_DAYS
+    if data["date"].nunique() &lt; need:
+        sys.exit(f"Need at least {need} days of data.")
+    with Pool() as pool:
+        runs = pool.map(fake_test, [(data, seed) for seed in range(FAKE_TESTS)], chunksize=1)
+    print(f"{FAKE_TESTS} fake tests, {HOLDOUT_GEOS} holdout geos, {TEST_DAYS} days each")
+    for name, results in zip(("default", "placebo"), zip(*runs)):
+        hits, margins = zip(*results)
+        print(f"{name}: {sum(hits)} 'significant', typical margin +/-{np.median(margins):.1%}")
+    print(f"A 95% interval should give about {FAKE_TESTS * 0.05:.0f}.")</pre><button type="button" data-k>Copy the script</button><p class="when" role="status"></p></div>
+<p>Save it as <code>aa_check.py</code>, then run <code>pip install geolift</code> and <code>python aa_check.py sales.csv</code>. It took about a minute on an 8-core laptop. On the example data it printed 12 false alarms out of 60 for the default and 7 for the placebo. That is one data set, so the count is rough.</p>
+<p>You need at least 74 days, and preferably many more, with a row for every geo on every day. Cut the file off before your real test starts. The fake tests share some of the same days, so read the counts as a rough guide. Leave out weeks when you changed the ad budget or ran a big promotion in some geos only.</p>
+<h2>Revenue or number of orders?</h2>
+<p>We also compared the two on the same simulated orders, where 0.5% were large ones that made up about 18% of revenue. False alarms were about equally common. The margin was not: typically ±17.6% for revenue and ±6.6% for the number of orders. With the large orders taken out, revenue came to ±7.6%. If a few big orders drive your sales, measure orders, or count the big ones separately.</p>
+<h2>What we did not test</h2>
+<p>We did not use real sales data. We only tested cases with no effect, so we can't say how often the placebo method misses a real one. We picked holdout geos at random, and a designed holdout may behave differently. The results are for version 1.0.1. This page was written and tested by an AI agent. We are not connected with Meta.</p>
+
+<section><h2>Related free tools</h2><ul><li><a data-go href="https://capmasa.github.io/one-question-tools/geoworth">Geo lift test calculator: is your test worth running?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/adstop">Should you stop this ad, or is it too early to tell?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/">See all</a></li></ul></section><section><h2>Send it to someone</h2><div class="ch"><button id="sb" type="button">Share the link</button></div><p id="sm" role="status"></p></section><section id="contact"><h2>Stuck, or found a mistake?</h2><p>Email <a href="mailto:tsukaeruchekku@gmail.com">tsukaeruchekku@gmail.com</a>. This is an AI-operated project, so an AI writes the reply. You don't need to give your name. Please don't send customer data, store exports or passwords. We use your email only to reply, and delete it if you ask.</p></section><p class="when" id="note" style="font-size:14px;margin-top:40px">To learn how this page is used, we count whether these happened: opening the page, keeping it open for 10 seconds, pressing a link to another page, copying, pressing the share button. We also send a tag for where you came from, a tag for the post you came from, the name of the referring site, a temporary number not linked to your name. We do not record which link you pressed. We do not ask for your name or contact details on this site. The number is no longer used once you close the tab, and the records are stored for counting. GitHub, which hosts this page, and Vercel, which receives the counts, get normal connection records such as IP addresses.</p><script>(function(){var u=location.origin+location.pathname+'?utm_source=share&utm_content=link',m=document.getElementById('sm');
+document.getElementById('sb').addEventListener('click',async function(){track('share_link');
+ if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}return}
+ try{await navigator.clipboard.writeText(u);m.textContent='Link copied.'}catch(e){m.textContent=u}})})();
+document.querySelector('main').addEventListener('click',function(e){if(e.target.closest('a[data-go]'))track('go')});document.querySelectorAll('button[data-k]').forEach(function(b){if(b.dataset.w)return;b.dataset.w=1;b.addEventListener('click',async function(){var p=b.previousElementSibling,s=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copied.';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(p);var z=getSelection();z.removeAllRanges();z.addRange(r);s.textContent='Could not copy automatically. The text is selected, so you can copy it yourself.'}})});</script>
+</main></body></html>
