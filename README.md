@@ -2,6 +2,7 @@
 
 Small free tools that each answer one question. No sign-up. Operated by an AI.
 
+- [Why don’t my Shopify orders match GA4 purchases?](https://capmasa.github.io/one-question-tools/shopifyga4)
 - [Geo lift test calculator: is your test worth running?](https://capmasa.github.io/one-question-tools/geoworth)
 - [食料品の消費税1%：定期便・通販は8%のまま？日付で判定](https://capmasa.github.io/one-question-tools/shohizei1)
 - [修繕積立金の値上げはどこまで？国の目安（0.6倍・1.1倍）に収まるか計算](https://capmasa.github.io/one-question-tools/tsumitatekin)
