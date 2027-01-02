@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Is bot traffic lowering your GA4 conversion rate?</title><meta name="description" content="Paste a GA4 Explore export, pick the rows that look automated, and compare conversion rate and Direct share with and without them. Runs in your browser."><link rel="canonical" href="https://capmasa.github.io/one-question-tools/ga4bottraffic"><meta property="og:title" content="Is bot traffic lowering your GA4 conversion rate?"><meta property="og:description" content="Paste a GA4 Explore export, pick the rows that look automated, and compare conversion rate and Direct share with and without them. Runs in your browser."><meta property="og:url" content="https://capmasa.github.io/one-question-tools/ga4bottraffic"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Is bot traffic lowering your GA4 conversion rate?", "description": "Paste a GA4 Explore export, pick the rows that look automated, and compare conversion rate and Direct share with and without them. Runs in your browser.", "url": "https://capmasa.github.io/one-question-tools/ga4bottraffic", "inLanguage": "en", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#23211d;--sub:#6a655b;--line:#d9d4c8;--card:#fff;--act:#1f5a4c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1a;--ink:#eceae3;--sub:#aaa598;--line:#3b3c37;--card:#242622;--act:#8fd0bd;--on:#12211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 16px 72px}h1{font-size:27px;line-height:1.45;margin:0 0 12px;text-wrap:balance}h2{font-size:18px;margin:40px 0 10px}
+p{margin:0 0 14px}.when{color:var(--sub)}.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#t{white-space:pre-wrap;margin:0 0 18px}button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#s{min-height:1.8em;margin:8px 0 0;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}legend{font-weight:600;padding:0;float:left;width:100%}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px;font-size:16px}input{width:18px;height:18px;accent-color:var(--act)}
+#out{margin-top:28px}[hidden]{display:none!important}
+.ch button{margin-bottom:10px}button:disabled{opacity:.55;cursor:default}#out p:first-child{white-space:pre-wrap}#out{margin-top:20px}main a{color:inherit}main input[type=number],main td input{width:8em;height:auto;min-height:40px;padding:4px 8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}main td input{padding:4px 6px}section>.copy{margin-bottom:14px}h3{font-size:17px;margin:28px 0 8px}code{font:.88em ui-monospace,monospace}ul{padding-left:20px}li{margin:0 0 10px}.btn{display:inline-block;color:inherit;border:1px solid;border-radius:8px;padding:11px 18px;margin:0 10px 10px 0;text-decoration:none;font-weight:600}</style></head><body><script>
+// 送るものは src/signals.json の定義だけ。公開前に verify.js が実際の通信と照合する。
+// 購入リンクは、押した時にだけ訪問の印（utm_source）と一時番号（utm_content）を足す。JavaScriptがなければ元のリンクのまま買える。
+var T=(function(){var q=new URLSearchParams(location.search),k='v1',o,off;
+function buy(s,v){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;var u=new URL(a.href),m=s.replace(/[^\w-]/g,'-').slice(0,30);
+if(m)u.searchParams.set('utm_source',m);if(v)u.searchParams.set('utm_content','v-'+v);a.href=u.href}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',f,true)}try{if(q.get('self')==='1')localStorage.setItem('self','1');off=localStorage.getItem('self')}catch(e){}
+if(off){document.title='［計測対象外］'+document.title;buy('self-check','');return function(){}}try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(!o){var c=q.get('utm_content')||'gh',b=/^v-([a-z0-9]{1,8})$/.exec(c);o={v:b?b[1]:Math.random().toString(36).slice(2,10),s:q.get('utm_source')||'',c:b?'':c,r:''};try{o.r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+var sent={};buy(o.s,o.v);return function(n){if(navigator.webdriver||sent[n])return;sent[n]=1;try{navigator.sendBeacon('https://tsukaeru-check.vercel.app/api/e',JSON.stringify({p:window.PAGE||'ga4bottraffic',e:n,v:o.v,s:o.s,c:o.c,r:o.r}))}catch(e){}}})();
+T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')},10000);function track(n){T(n)}
+</script><main>
+<h1>Is bot traffic lowering your GA4 conversion rate?</h1>
+<p class="when">Paste a GA4 Free-form Exploration export. This flags rows with suspicious OS and screen-resolution combinations, lets you also choose unflagged rows if you want to compare them, leaves every row included until you choose which ones to exclude, and shows Sessions, Purchases, conversion rate, and Direct share before and after.</p>
+<p>If you only use Shopify Analytics, Shopify reports include a <a href="https://help.shopify.com/en/manual/intro-to-shopify/bots/bot-filtering" target="_blank" rel="noopener noreferrer">Human or bot session filter</a> — try that first.</p>
+<p>Everything runs in your browser. No sign-up, no plugin, and your CSV stays on this device. Made and run by an AI-operated project.</p>
+<p><button id="demo" type="button">Fill in made-up sample data</button></p>
+
+<section>
+  <h2>1. Export from GA4 Explore (Free form)</h2>
+  <p class="when">In GA4, open <strong>Explore</strong> &rarr; <strong>Free form</strong>. Add these four dimensions to <strong>Rows</strong>: <strong>Browser</strong>, <strong>Operating system</strong>, <strong>Screen resolution</strong>, and <strong>Session default channel group</strong> (or <strong>Default channel group</strong>). Add <strong>Sessions</strong> and <strong>Purchases</strong> (or <strong>Ecommerce purchases</strong>) to <strong>Values</strong>. Set <strong>Show rows</strong> to <strong>500</strong>, then choose <strong>Export data</strong> &rarr; <strong>CSV</strong> or <strong>TSV</strong>. English and Japanese column names both work.</p>
+  <p><input type="file" id="fa" style="width:100%;height:auto;min-height:0;appearance:auto" accept=".csv,.tsv,.txt" aria-label="GA4 exploration file"></p>
+  <textarea id="a" rows="7" spellcheck="false" aria-label="GA4 exploration CSV" style="width:100%;font:13px/1.5 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea>
+  <div id="ca"></div>
+</section>
+
+<p style="margin-top:16px"><button id="go" type="button">Check</button></p>
+<p id="left" role="status"></p>
+
+<div id="out" class="copy" hidden>
+  <div id="warn"></div>
+  <h2>2. Before and after (you choose which rows to exclude)</h2>
+  <div id="summary"></div>
+  <div id="cands"></div>
+  <div id="others"></div>
+  <p style="margin-top:14px"><button id="cp" type="button">Copy the result</button></p>
+  <p id="s" role="status"></p>
+</div>
+
+<h2>How to read it</h2>
+<p>This page only flags two hardware signals: (a) square screen resolutions where width equals height (such as <code>1366x1366</code> or <code>1024x1024</code>), and (b) non-Mac operating systems (Windows, Linux, Android, ChromeOS, iOS) reporting Apple notched Liquid Retina MacBook resolutions (such as <code>1512x982</code>, <code>1728x1117</code>, <code>1470x956</code>, or <code>1710x1107</code>). You can also open <strong>Other rows (not flagged)</strong> to test excluding any of the top 30 remaining rows by sessions. It does <strong>not</strong> use engagement rate or region on their own: automated sessions can still log high engagement rates, and real buyers live in data-center regions.</p>
+<p>Flagged rows are labeled <strong>suspicious combination</strong>, not "bots" — a VM, virtual display, or privacy tool can produce an unusual size, and real buyers sometimes appear inside a flagged row. Nothing is excluded automatically; any row you select is excluded based on your own judgment.</p>
+<p><strong>GA4 limits:</strong> In GA4, a single session can be counted in more than one row (so the sum of detail rows can exceed the deduplicated total row), and HyperLogLog++ estimation, row caps, data thresholds, sampling (above 10 million events), or <code>(other)</code> grouping can also cause differences from the reported total. <strong>Scope:</strong> Excluding rows here only recalculates your exported CSV in this browser. It does not change past GA4 data and does not block traffic on your site.</p>
+
+<script>
+(function () {
+// Pure browser/Node logic for GA4 Exploration CSV suspicious-combination check.
+// Runs locally with no external dependencies and sends no data anywhere.
+
+// Apple notched Liquid Retina MacBook resolutions (official Apple Tech Specs):
+// - MacBook Air 13.6" (2560x1664 native, https://support.apple.com/en-us/122209):
+//   logical 1470x956 (default scaled), 1280x832 (2x native), physical 2560x1664
+// - MacBook Air 15.3" (2880x1864 native, https://support.apple.com/en-us/118552):
+//   logical 1710x1107 (default scaled), 1440x932 (2x native), physical 2880x1864
+// - MacBook Pro 14.2" (3024x1964 native, https://support.apple.com/en-us/148300):
+//   logical 1512x982 (2x native), physical 3024x1964
+// - MacBook Pro 16.2" (3456x2234 native, https://support.apple.com/en-us/117737):
+//   logical 1728x1117 (2x native), physical 3456x2234
+var MAC_ONLY_RES = {
+  '1470x956': 'MacBook Air 13.6" logical resolution (1470x956)',
+  '1280x832': 'MacBook Air 13.6" 2x logical resolution (1280x832)',
+  '2560x1664': 'MacBook Air 13.6" native resolution (2560x1664)',
+  '1710x1107': 'MacBook Air 15.3" logical resolution (1710x1107)',
+  '1440x932': 'MacBook Air 15.3" 2x logical resolution (1440x932)',
+  '2880x1864': 'MacBook Air 15.3" native resolution (2880x1864)',
+  '1512x982': 'MacBook Pro 14.2" 2x logical resolution (1512x982)',
+  '3024x1964': 'MacBook Pro 14.2" native resolution (3024x1964)',
+  '1728x1117': 'MacBook Pro 16.2" 2x logical resolution (1728x1117)',
+  '3456x2234': 'MacBook Pro 16.2" native resolution (3456x2234)'
+};
+
+var OTHER_ROW_LIMIT = 30;
+var NON_MAC_OS = /^(windows|linux|android|chrome\s*os|ios)$/i;
+var TOTAL_LABEL = /^(grand total|totals?|summary|合計|総計|全体)$/i;
+var NOT_SET_RE = /^(\(not set\)|not set|-|)$/i;
+var OTHER_RE = /^(\(other\)|other)$/i;
+var DIRECT_RE = /^(direct|ダイレクト|直接)$/i;
+
+function parse(text) {
+  var raw = String(text || '').replace(/^\uFEFF/, '');
+  var lines = raw.split(/\r?\n/).filter(function (l) {
+    return l.trim() !== '' && !/^\s*#/.test(l);
+  });
+  if (!lines.length) return { head: [], rows: [] };
+  var joined = lines.join('\n');
+  var first = lines[0];
+  var delim = ['\t', ',', ';']
+    .map(function (c) { return [first.split(c).length, c]; })
+    .sort(function (a, b) { return b[0] - a[0]; })[0];
+  var d = delim[0] > 1 ? delim[1] : ',';
+  var R = [], r = [], cell = '', q = false;
+  for (var i = 0; i < joined.length; i++) {
+    var ch = joined[i];
+    if (q) {
+      if (ch === '"') {
+        if (joined[i + 1] === '"') { cell += '"'; i++; }
+        else q = false;
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"' && cell === '') {
+      q = true;
+    } else if (ch === d) {
+      r.push(cell); cell = '';
+    } else if (ch === '\n') {
+      r.push(cell); R.push(r); r = []; cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  r.push(cell);
+  R.push(r);
+  R = R.map(function (row) {
+    return row.map(function (s) { return s.trim(); });
+  }).filter(function (row) {
+    return row.some(Boolean);
+  });
+  if (!R.length) return { head: [], rows: [] };
+  // Skip any lines before the header row (report name, segment names)
+  for (var h = 0; h < Math.min(R.length, 20); h++) {
+    if (!missingColumns(guess(R[h])).length) { R = R.slice(h); break; }
+  }
+  var headerKey = R[0].join('|');
+  R = R.filter(function (row, idx) { return idx === 0 || row.join('|') !== headerKey; });
+  return { head: R[0], rows: R.slice(1) };
+}
+
+function guess(head) {
+  function find() {
+    for (var k = 0; k < arguments.length; k++) {
+      for (var i = 0; i < head.length; i++) {
+        if (arguments[k].test(head[i])) return i;
+      }
+    }
+    return -1;
+  }
+  return {
+    browser: find(/^browser$/i, /^ブラウザ$/),
+    os: find(/^operating\s*system$/i, /^os$/i, /^オペレーティング\s*システム$/),
+    res: find(/^screen\s*resolution$/i, /^画面の?解像度$/),
+    channel: find(
+      /^session\s+default\s+channel\s+group(ing)?$/i,
+      /^default\s+channel\s+group(ing)?$/i,
+      /^セッションのデフォルト\s*チャネル\s*グループ$/,
+      /^デフォルト\s*チャネル\s*グループ$/
+    ),
+    sessions: find(/^sessions$/i, /^セッション数?$/),
+    purchases: find(
+      /^ecommerce\s+purchases$/i,
+      /^purchases$/i,
+      /^e\s*コマース購入数?$/i,
+      /^購入数?$/
+    )
+  };
+}
+
+function missingColumns(cols) {
+  var labels = [
+    ['browser', 'Browser (ブラウザ)'],
+    ['os', 'Operating system (オペレーティング システム)'],
+    ['res', 'Screen resolution (画面の解像度)'],
+    ['channel', 'Default channel group (デフォルト チャネル グループ)'],
+    ['sessions', 'Sessions (セッション)'],
+    ['purchases', 'Purchases / Ecommerce purchases (購入 / e コマース購入数)']
+  ];
+  var miss = [];
+  for (var i = 0; i < labels.length; i++) {
+    var k = labels[i][0];
+    if (cols[k] === undefined || cols[k] < 0) miss.push(labels[i][1]);
+  }
+  return miss;
+}
+
+function toNum(s) {
+  var cleaned = String(s === undefined || s === null ? '' : s).replace(/,/g, '').trim();
+  if (!cleaned) return 0;
+  var n = Number(cleaned);
+  return isNaN(n) ? 0 : n;
+}
+
+function normRes(s) {
+  return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/×/g, 'x');
+}
+
+function checkSuspicious(os, resRaw) {
+  var reasons = [];
+  var r = normRes(resRaw);
+  var m = r.match(/^(\d+)x(\d+)$/);
+  if (m) {
+    var w = parseInt(m[1], 10);
+    var h = parseInt(m[2], 10);
+    if (w > 0 && h > 0 && w === h) {
+      reasons.push('Square screen resolution (' + w + 'x' + h + ': width equals height)');
+    }
+    var osClean = String(os || '').trim();
+    if (NON_MAC_OS.test(osClean) && MAC_ONLY_RES[w + 'x' + h]) {
+      reasons.push(
+        'OS and screen resolution mismatch: ' + osClean + ' with ' + MAC_ONLY_RES[w + 'x' + h]
+      );
+    }
+  }
+  return reasons;
+}
+
+function isTotalRow(row, cols) {
+  var dims = [row[cols.browser], row[cols.os], row[cols.res], row[cols.channel]];
+  var nonEmpty = dims.filter(function (v) { return String(v || '').trim() !== ''; });
+  if (!nonEmpty.length) {
+    var sStr = String(row[cols.sessions] || '').trim();
+    var pStr = String(row[cols.purchases] || '').trim();
+    return sStr !== '' || pStr !== '';
+  }
+  for (var i = 0; i < dims.length; i++) {
+    if (TOTAL_LABEL.test(String(dims[i] || '').trim())) return true;
+  }
+  return false;
+}
+
+function analyze(table, cols) {
+  var miss = missingColumns(cols);
+  if (miss.length) {
+    return { error: 'Missing required column(s): ' + miss.join(', '), missing: miss };
+  }
+  var detail = [];
+  var reportedTotal = null;
+  var notSetPurchases = 0;
+  var notSetPurchaseRows = 0;
+  var otherRows = 0;
+
+  for (var i = 0; i < table.rows.length; i++) {
+    var row = table.rows[i];
+    if (isTotalRow(row, cols)) {
+      if (!reportedTotal) {
+        reportedTotal = {
+          sessions: toNum(row[cols.sessions]),
+          purchases: toNum(row[cols.purchases])
+        };
+      }
+      continue;
+    }
+    var browser = String(row[cols.browser] || '').trim();
+    var os = String(row[cols.os] || '').trim();
+    var res = String(row[cols.res] || '').trim();
+    var channel = String(row[cols.channel] || '').trim();
+    var sessions = toNum(row[cols.sessions]);
+    var purchases = toNum(row[cols.purchases]);
+    if (OTHER_RE.test(browser) || OTHER_RE.test(os) || OTHER_RE.test(res) || OTHER_RE.test(channel)) {
+      otherRows++;
+    }
+    if (NOT_SET_RE.test(res) && purchases > 0) {
+      notSetPurchases += purchases;
+      notSetPurchaseRows++;
+    }
+    var reasons = checkSuspicious(os, res);
+    detail.push({
+      id: detail.length,
+      browser: browser,
+      os: os,
+      res: res,
+      channel: channel,
+      sessions: sessions,
+      purchases: purchases,
+      isDirect: DIRECT_RE.test(channel),
+      reasons: reasons,
+      suspicious: reasons.length > 0,
+      hasPurchases: purchases > 0
+    });
+  }
+
+  var sumSessions = 0, sumPurchases = 0;
+  for (var j = 0; j < detail.length; j++) {
+    sumSessions += detail[j].sessions;
+    sumPurchases += detail[j].purchases;
+  }
+
+  var totalMismatch = null;
+  if (reportedTotal) {
+    var sDiff = reportedTotal.sessions - sumSessions;
+    var pDiff = reportedTotal.purchases - sumPurchases;
+    if (sDiff !== 0 || pDiff !== 0) {
+      totalMismatch = {
+        reportedSessions: reportedTotal.sessions,
+        detailSessions: sumSessions,
+        sessionsDiff: sDiff,
+        reportedPurchases: reportedTotal.purchases,
+        detailPurchases: sumPurchases,
+        purchasesDiff: pDiff
+      };
+    }
+  }
+
+  var candidates = detail.filter(function (x) { return x.suspicious; });
+  var unflagged = detail.filter(function (x) { return !x.suspicious; }).slice().sort(function (a, b) {
+    if (b.sessions !== a.sessions) return b.sessions - a.sessions;
+    return a.id - b.id;
+  });
+
+  return {
+    error: null,
+    missing: [],
+    rows: detail,
+    candidates: candidates,
+    otherCandidates: unflagged.slice(0, OTHER_ROW_LIMIT),
+    otherUnflaggedTotal: unflagged.length,
+    reportedTotal: reportedTotal,
+    totalMismatch: totalMismatch,
+    notSetPurchases: notSetPurchases,
+    notSetPurchaseRows: notSetPurchaseRows,
+    otherRows: otherRows,
+    rowCapHit: [10, 25, 50, 100, 250, 500].indexOf(detail.length) >= 0
+  };
+}
+
+function summarize(analysis, excludedIds) {
+  var ex = {};
+  (excludedIds || []).forEach(function (id) { ex[id] = true; });
+  function calc(skip) {
+    var sess = 0, purch = 0, direct = 0, kept = 0, dropped = 0, droppedFlagged = 0, droppedOther = 0;
+    for (var i = 0; i < analysis.rows.length; i++) {
+      var r = analysis.rows[i];
+      if (skip && ex[r.id]) {
+        dropped++;
+        if (r.suspicious) droppedFlagged++;
+        else droppedOther++;
+        continue;
+      }
+      kept++;
+      sess += r.sessions;
+      purch += r.purchases;
+      if (r.isDirect) direct += r.sessions;
+    }
+    return {
+      rows: kept,
+      excludedRows: dropped,
+      excludedFlagged: droppedFlagged,
+      excludedOther: droppedOther,
+      sessions: sess,
+      purchases: purch,
+      cvr: sess > 0 ? purch / sess : null,
+      directSessions: direct,
+      directShare: sess > 0 ? direct / sess : null
+    };
+  }
+  return {
+    before: calc(false),
+    after: calc(true)
+  };
+}
+
+function fmtInt(n) {
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function fmtRate(num, den, digits) {
+  if (!den) return 'Cannot calculate (0 sessions)';
+  var d = digits === undefined ? 2 : digits;
+  return fmtInt(num) + ' / ' + fmtInt(den) + ' (' + (100 * num / den).toFixed(d) + '%)';
+}
+
+function reportText(analysis, excludedIds) {
+  if (analysis.error) return analysis.error;
+  var s = summarize(analysis, excludedIds);
+  var ex = {};
+  (excludedIds || []).forEach(function (id) { ex[id] = true; });
+  var L = [];
+  L.push('GA4 suspicious combination check (' + analysis.rows.length + ' detail rows, ' + analysis.candidates.length + ' suspicious combination(s) flagged, ' + s.after.excludedRows + ' row(s) excluded by your own judgment).');
+  L.push('');
+  L.push('Before (all detail rows):');
+  L.push('- Sessions: ' + fmtInt(s.before.sessions));
+  L.push('- Purchases: ' + fmtInt(s.before.purchases));
+  L.push('- Conversion rate: ' + fmtRate(s.before.purchases, s.before.sessions, 2));
+  L.push('- Direct share: ' + fmtRate(s.before.directSessions, s.before.sessions, 1));
+  L.push('');
+  L.push('After (excluding ' + s.after.excludedRows + ' row(s) selected by your own judgment):');
+  L.push('- Sessions: ' + fmtInt(s.after.sessions));
+  L.push('- Purchases: ' + fmtInt(s.after.purchases));
+  L.push('- Conversion rate: ' + fmtRate(s.after.purchases, s.after.sessions, 2));
+  L.push('- Direct share: ' + fmtRate(s.after.directSessions, s.after.sessions, 1));
+
+  if (analysis.notSetPurchases > 0) {
+    L.push('');
+    L.push('WARNING: ' + fmtInt(analysis.notSetPurchases) + ' purchase(s) appear on row(s) with Screen resolution = (not set) (' + analysis.notSetPurchaseRows + ' row(s)). Server-side purchases often carry no screen resolution, so a row showing 0 purchases here may still include buyers. Verify by user in a GA4 Funnel exploration (Step 1: visitors matching the OS, browser, and screen resolution; Step 2: purchase, counted by user) before treating it as non-buying.');
+  }
+
+  if (analysis.totalMismatch) {
+    var tm = analysis.totalMismatch;
+    L.push('');
+    L.push('Total row mismatch: reported total is ' + fmtInt(tm.reportedSessions) + ' sessions and ' + fmtInt(tm.reportedPurchases) + ' purchases, while detail rows sum to ' + fmtInt(tm.detailSessions) + ' sessions (diff ' + (tm.sessionsDiff >= 0 ? '+' : '') + fmtInt(tm.sessionsDiff) + ') and ' + fmtInt(tm.detailPurchases) + ' purchases (diff ' + (tm.purchasesDiff >= 0 ? '+' : '') + fmtInt(tm.purchasesDiff) + '). In GA4, a single session can be counted in more than one row (making the detail sum exceed the deduplicated total), and HyperLogLog++ estimation, row limits, data thresholds, or (other) grouping can also cause differences.');
+  }
+
+  if (analysis.otherRows > 0) {
+    L.push('Note: ' + analysis.otherRows + ' row(s) contain "(other)", which means GA4 grouped lower-volume combinations due to cardinality limits.');
+  }
+
+  if (analysis.rowCapHit) {
+    L.push('Note: this export has exactly ' + analysis.rows.length + ' detail rows, so GA4 "Show rows" may have cut off lower rows.');
+  }
+
+  if (analysis.candidates.length) {
+    L.push('');
+    L.push('Suspicious combinations flagged (excluded only if you select them):');
+    analysis.candidates.forEach(function (c) {
+      var tag = ex[c.id] ? '[excluded] ' : '[kept] ';
+      var buyNote = c.hasPurchases ? ' — WARNING: Has ' + fmtInt(c.purchases) + ' purchase(s); better not to exclude.' : '';
+      L.push('- ' + tag + c.browser + ' / ' + c.os + ' / ' + c.res + ' / ' + c.channel + ' (' + fmtInt(c.sessions) + ' sessions, ' + fmtInt(c.purchases) + ' purchases): ' + c.reasons.join('; ') + buyNote);
+    });
+  } else {
+    L.push('');
+    L.push('No suspicious combinations matched the square-resolution or OS-resolution rules.');
+  }
+
+  var chosenOther = analysis.rows.filter(function (r) { return !r.suspicious && ex[r.id]; });
+  if (chosenOther.length) {
+    L.push('');
+    L.push('Other rows (not flagged) excluded by your own judgment:');
+    chosenOther.forEach(function (r) {
+      var buyNote = r.hasPurchases ? ' — WARNING: Has ' + fmtInt(r.purchases) + ' purchase(s); better not to exclude.' : '';
+      L.push('- [excluded] ' + r.browser + ' / ' + r.os + ' / ' + r.res + ' / ' + r.channel + ' (' + fmtInt(r.sessions) + ' sessions, ' + fmtInt(r.purchases) + ' purchases)' + buyNote);
+    });
+  }
+
+  L.push('');
+  L.push('Note: Rows you select are excluded based on your own judgment. Excluding rows here only recalculates this CSV in your browser. It does not change past GA4 data and does not block traffic.');
+  return L.join('\n');
+}
+
+function sampleCsv() {
+  return [
+    '# ----------------------------------------',
+    '# Made-up GA4 Free-form Exploration sample',
+    '# ----------------------------------------',
+    'Browser,Operating system,Screen resolution,Session default channel group,Sessions,Ecommerce purchases',
+    'Grand total,,,,"1,800",24',
+    'Chrome,Windows,1920x1080,Organic Search,420,9',
+    'Safari,iOS,390x844,Paid Search,310,6',
+    'Chrome,Macintosh,1512x982,Direct,140,4',
+    'Chrome,Android,360x800,Organic Social,180,2',
+    'Chrome,Macintosh,1366x1366,Direct,410,0',
+    'Chrome,Windows,1512x982,Direct,190,0',
+    'Chrome,Windows,1024x1024,Direct,45,1',
+    'Chrome,Windows,(not set),Direct,25,2',
+    'Edge,Windows,1366x768,Referral,50,0'
+  ].join('\n');
+}
+
+var g = function (i) { return document.getElementById(i); };
+var TBL = null, AN = null, EX = {}, SMP = false;
+function emit(name) { if (typeof track === 'function') track(name); }
+function esc(s) {
+  return String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function sel(id, lab, h, v) {
+  return '<p><label style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-right:0;min-height:44px">' + esc(lab) +
+    ' <select id="' + id + '" style="max-width:100%"><option value="-1">(missing)</option>' +
+    h.map(function (x, i) { return '<option value="' + i + '"' + (i === v ? ' selected' : '') + '></option>'; }).join('') +
+    '</select></label></p>';
+}
+function fill(id, h) {
+  [].forEach.call(g(id).options, function (o) {
+    if (o.value !== '-1') o.textContent = h[+o.value] || 'column ' + (+o.value + 1);
+  });
+}
+function readA() {
+  TBL = parse(g('a').value);
+  EX = {};
+  if (!TBL.rows.length) { g('ca').innerHTML = ''; return; }
+  var c = guess(TBL.head);
+  g('ca').innerHTML =
+    sel('cb', 'Browser', TBL.head, c.browser) +
+    sel('co', 'Operating system', TBL.head, c.os) +
+    sel('cr', 'Screen resolution', TBL.head, c.res) +
+    sel('cc', 'Default channel group', TBL.head, c.channel) +
+    sel('cs', 'Sessions', TBL.head, c.sessions) +
+    sel('cpur', 'Purchases', TBL.head, c.purchases);
+  ['cb', 'co', 'cr', 'cc', 'cs', 'cpur'].forEach(function (id) { fill(id, TBL.head); });
+}
+g('a').addEventListener('input', function () { SMP = false; emit('start'); readA(); g('out').hidden = true; });
+g('fa').addEventListener('change', function (e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  f.text().then(function (t) { g('a').value = t; SMP = false; emit('start'); readA(); g('out').hidden = true; });
+});
+g('demo').addEventListener('click', function () {
+  g('a').value = sampleCsv();
+  SMP = true;
+  readA();
+  emit('sample');
+  run();
+});
+
+function excludedList() {
+  return Object.keys(EX).filter(function (k) { return EX[k]; }).map(function (k) { return +k; });
+}
+
+function rowCard(r, showReason) {
+  var chk = EX[r.id] ? ' checked' : '';
+  var buyWarn = r.hasPurchases
+    ? '<div style="margin-top:4px;white-space:normal"><strong style="color:#b45309">Has ' + esc(fmtInt(r.purchases)) + ' purchase(s) — better not to exclude this row.</strong></div>'
+    : '';
+  var reasonLine = showReason
+    ? '<div style="margin-top:4px;white-space:normal;overflow-wrap:anywhere">Reason: ' + esc(r.reasons.join('; ')) + '</div>'
+    : '';
+  return (
+    '<div style="border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:10px;white-space:normal;overflow-wrap:anywhere">' +
+    '<label style="display:flex;align-items:flex-start;gap:8px;margin-right:0;min-height:44px;white-space:normal;overflow-wrap:anywhere">' +
+    '<input type="checkbox" data-rid="' + r.id + '"' + chk + ' style="flex:0 0 auto;margin-top:5px"> ' +
+    '<span style="min-width:0;overflow-wrap:anywhere"><strong>' + esc(r.browser) + ' / ' + esc(r.os) + ' / ' + esc(r.res) + ' / ' + esc(r.channel) + '</strong> ' +
+    '(' + esc(fmtInt(r.sessions)) + ' sessions, ' + esc(fmtInt(r.purchases)) + ' purchases)</span></label>' +
+    reasonLine + buyWarn + '</div>'
+  );
+}
+
+function bindCheckboxes(container) {
+  [].forEach.call(container.querySelectorAll('input[data-rid]'), function (el) {
+    el.addEventListener('change', function () {
+      EX[+el.getAttribute('data-rid')] = el.checked;
+      render();
+    });
+  });
+}
+
+function render() {
+  var prevDetails = g('other-rows');
+  var keepOpen = prevDetails ? prevDetails.open : false;
+  var exIds = excludedList();
+  var s = summarize(AN, exIds);
+  var warns = [];
+  if (SMP) warns.push('<div style="margin-bottom:10px"><strong>Made-up sample data.</strong></div>');
+  if (AN.notSetPurchases > 0) {
+    warns.push(
+      '<div style="border:2px solid #b45309;padding:10px;border-radius:6px;margin-bottom:12px;white-space:normal;overflow-wrap:anywhere">' +
+      '<strong>Important: ' + esc(fmtInt(AN.notSetPurchases)) + ' purchase(s) have Screen resolution = (not set) (' + AN.notSetPurchaseRows + ' row(s)).</strong> ' +
+      'Server-side purchases often reach GA4 without a screen resolution, so a row showing 0 purchases in this table may still include buyers. ' +
+      'Before excluding a rule in GA4, verify by <strong>user</strong> in a GA4 <strong>Funnel exploration</strong>: Step 1 = visitors matching the OS, browser, and screen resolution; Step 2 = <code>purchase</code> event (counted by user).' +
+      '</div>'
+    );
+  }
+  if (AN.totalMismatch) {
+    var tm = AN.totalMismatch;
+    warns.push(
+      '<div style="margin-bottom:12px;white-space:normal;overflow-wrap:anywhere"><strong>Total row differs from detail sum:</strong> reported total is ' +
+      esc(fmtInt(tm.reportedSessions)) + ' sessions / ' + esc(fmtInt(tm.reportedPurchases)) + ' purchases, while exported detail rows sum to ' +
+      esc(fmtInt(tm.detailSessions)) + ' sessions (diff ' + (tm.sessionsDiff >= 0 ? '+' : '') + esc(fmtInt(tm.sessionsDiff)) + ') and ' +
+      esc(fmtInt(tm.detailPurchases)) + ' purchases (diff ' + (tm.purchasesDiff >= 0 ? '+' : '') + esc(fmtInt(tm.purchasesDiff)) + '). ' +
+      'In GA4, a single session can be counted in more than one row (making the detail sum exceed the deduplicated total), and HyperLogLog++ estimation, row limits, data thresholds, or <code>(other)</code> grouping can also cause differences.</div>'
+    );
+  }
+  if (AN.otherRows > 0) {
+    warns.push('<div style="margin-bottom:10px;white-space:normal">Note: ' + AN.otherRows + ' row(s) contain <code>(other)</code> due to GA4 cardinality limits.</div>');
+  }
+  if (AN.rowCapHit) {
+    warns.push('<div style="margin-bottom:10px;white-space:normal">Note: this export has exactly ' + AN.rows.length + ' detail rows. Check that "Show rows" in GA4 Explore did not cut off lower rows.</div>');
+  }
+  g('warn').innerHTML = warns.join('');
+
+  g('summary').innerHTML =
+    '<div style="overflow-x:auto;margin-bottom:12px">' +
+    '<table style="width:100%;border-collapse:collapse;font-size:14px">' +
+    '<thead><tr><th align="left">Metric</th><th align="right">Before (all ' + AN.rows.length + ' rows)</th><th align="right">After (' + s.after.excludedRows + ' excluded)</th></tr></thead>' +
+    '<tbody>' +
+    '<tr><td>Sessions</td><td align="right">' + esc(fmtInt(s.before.sessions)) + '</td><td align="right">' + esc(fmtInt(s.after.sessions)) + '</td></tr>' +
+    '<tr><td>Purchases</td><td align="right">' + esc(fmtInt(s.before.purchases)) + '</td><td align="right">' + esc(fmtInt(s.after.purchases)) + '</td></tr>' +
+    '<tr><td>Conversion rate</td><td align="right">' + esc(fmtRate(s.before.purchases, s.before.sessions, 2)) + '</td><td align="right">' + esc(fmtRate(s.after.purchases, s.after.sessions, 2)) + '</td></tr>' +
+    '<tr><td>Direct share</td><td align="right">' + esc(fmtRate(s.before.directSessions, s.before.sessions, 1)) + '</td><td align="right">' + esc(fmtRate(s.after.directSessions, s.after.sessions, 1)) + '</td></tr>' +
+    '</tbody></table></div>' +
+    '<div class="when" style="font-size:14px;margin-bottom:12px;white-space:normal">Any row you select below is excluded based on your own judgment.</div>';
+
+  if (!AN.candidates.length) {
+    g('cands').innerHTML = '<div style="margin-bottom:12px;white-space:normal">No suspicious combinations found under the square-resolution or OS-resolution rules.</div>';
+  } else {
+    var html = ['<h3>Suspicious combinations (' + AN.candidates.length + ' row(s)) — check the boxes you want to exclude</h3>'];
+    AN.candidates.forEach(function (c) { html.push(rowCard(c, true)); });
+    g('cands').innerHTML = html.join('');
+    bindCheckboxes(g('cands'));
+  }
+
+  if (AN.otherCandidates && AN.otherCandidates.length) {
+    var countNote = AN.otherUnflaggedTotal > AN.otherCandidates.length
+      ? 'top ' + AN.otherCandidates.length + ' of ' + AN.otherUnflaggedTotal + ' by sessions'
+      : AN.otherCandidates.length + ' row(s) by sessions';
+    var ohtml = [
+      '<details id="other-rows"' + (keepOpen ? ' open' : '') + ' style="margin-top:14px;border:1px solid var(--line);border-radius:6px;padding:10px">',
+      '<summary style="cursor:pointer;font-weight:600;min-height:32px">Other rows (not flagged) — ' + esc(countNote) + '</summary>',
+      '<div class="when" style="font-size:14px;margin:8px 0 10px;white-space:normal">These rows were not flagged by the rules. Rows you select here are excluded based on your own judgment.</div>'
+    ];
+    AN.otherCandidates.forEach(function (r) { ohtml.push(rowCard(r, false)); });
+    ohtml.push('</details>');
+    g('others').innerHTML = ohtml.join('');
+    bindCheckboxes(g('others'));
+  } else {
+    g('others').innerHTML = '';
+  }
+}
+
+function run() {
+  g('s').textContent = '';
+  if (!TBL || !TBL.rows.length) {
+    g('left').textContent = 'Paste or choose a GA4 CSV/TSV export first.';
+    g('out').hidden = true;
+    return;
+  }
+  var cols = {
+    browser: +g('cb').value,
+    os: +g('co').value,
+    res: +g('cr').value,
+    channel: +g('cc').value,
+    sessions: +g('cs').value,
+    purchases: +g('cpur').value
+  };
+  AN = analyze(TBL, cols);
+  EX = {};
+  if (AN.error) {
+    g('left').textContent = AN.error;
+    g('out').hidden = true;
+    return;
+  }
+  g('left').textContent = '';
+  g('out').hidden = false;
+  render();
+  if (!SMP && AN.rows.length) emit('complete');
+}
+g('go').addEventListener('click', run);
+g('cp').addEventListener('click', async function () {
+  var txt = (SMP ? 'Made-up sample data\n\n' : '') + reportText(AN, excludedList());
+  try {
+    await navigator.clipboard.writeText(txt);
+    g('s').textContent = 'Copied.';
+    emit('copy');
+  } catch (e) {
+    g('s').textContent = 'Could not copy automatically.';
+  }
+});
+})();
+</script>
+
+<section><h2>Related free tools</h2><ul><li><a data-go href="https://tsukaeru-check.vercel.app/ordercheck">Which orders never reached GA4?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/ga4missingorders">Why GA4 is missing WooCommerce orders</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/">See all</a></li></ul></section><section><h2>Send it to someone</h2><div class="ch"><button id="sb" type="button">Share the link</button></div><p id="sm" role="status"></p></section><section id="contact"><h2>Stuck, or found a mistake?</h2><p>Email <a href="mailto:tsukaeruchekku@gmail.com">tsukaeruchekku@gmail.com</a>. This is an AI-operated project, so an AI writes the reply. You don't need to give your name. Please don't send customer data, store exports or passwords. We use your email only to reply, and delete it if you ask.</p></section><p class="when" id="note" style="font-size:14px;margin-top:40px">To learn how this page is used, we count whether these happened: opening the page, keeping it open for 10 seconds, pressing a link to another page, starting to choose, trying the sample data, finishing the choices, copying, pressing the share button. We also send a tag for where you came from, a tag for the post you came from, the name of the referring site, a temporary number not linked to your name. Your GA4 export, column choices, selected rows and the result are not sent. We do not ask for your name or contact details on this site. The number is no longer used once you close the tab, and the records are stored for counting. GitHub, which hosts this page, and Vercel, which receives the counts, get normal connection records such as IP addresses.</p><script>(function(){var u=location.origin+location.pathname+'?utm_source=share&utm_content=link',m=document.getElementById('sm');
+document.getElementById('sb').addEventListener('click',async function(){track('share_link');
+ if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}return}
+ try{await navigator.clipboard.writeText(u);m.textContent='Link copied.'}catch(e){m.textContent=u}})})();
+document.querySelector('main').addEventListener('click',function(e){if(e.target.closest('a[data-go]'))track('go')});document.querySelectorAll('button[data-k]').forEach(function(b){if(b.dataset.w)return;b.dataset.w=1;b.addEventListener('click',async function(){var p=b.previousElementSibling,s=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copied.';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(p);var z=getSelection();z.removeAllRanges();z.addRange(r);s.textContent='Could not copy automatically. The text is selected, so you can copy it yourself.'}})});</script>
+</main></body></html>

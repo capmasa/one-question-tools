@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Organic search turned into Direct in GA4 after a bot challenge?</title><meta name="description" content="Cloudflare and other bot challenges can replace the Google referrer with your own page. Check a GA4 export for it, and see a tested gtag fix."><link rel="canonical" href="https://capmasa.github.io/one-question-tools/ga4challenge"><meta property="og:title" content="Organic search turned into Direct in GA4 after a bot challenge?"><meta property="og:description" content="Cloudflare and other bot challenges can replace the Google referrer with your own page. Check a GA4 export for it, and see a tested gtag fix."><meta property="og:url" content="https://capmasa.github.io/one-question-tools/ga4challenge"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Organic search turned into Direct in GA4 after a bot challenge?", "description": "Cloudflare and other bot challenges can replace the Google referrer with your own page. Check a GA4 export for it, and see a tested gtag fix.", "url": "https://capmasa.github.io/one-question-tools/ga4challenge", "inLanguage": "en", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#23211d;--sub:#6a655b;--line:#d9d4c8;--card:#fff;--act:#1f5a4c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1a;--ink:#eceae3;--sub:#aaa598;--line:#3b3c37;--card:#242622;--act:#8fd0bd;--on:#12211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 16px 72px}h1{font-size:27px;line-height:1.45;margin:0 0 12px;text-wrap:balance}h2{font-size:18px;margin:40px 0 10px}
+p{margin:0 0 14px}.when{color:var(--sub)}.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#t{white-space:pre-wrap;margin:0 0 18px}button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#s{min-height:1.8em;margin:8px 0 0;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}legend{font-weight:600;padding:0;float:left;width:100%}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px;font-size:16px}input{width:18px;height:18px;accent-color:var(--act)}
+#out{margin-top:28px}[hidden]{display:none!important}
+.ch button{margin-bottom:10px}button:disabled{opacity:.55;cursor:default}#out p:first-child{white-space:pre-wrap}#out{margin-top:20px}main a{color:inherit}main input[type=number],main td input{width:8em;height:auto;min-height:40px;padding:4px 8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}main td input{padding:4px 6px}section>.copy{margin-bottom:14px}h3{font-size:17px;margin:28px 0 8px}code{font:.88em ui-monospace,monospace}ul{padding-left:20px}li{margin:0 0 10px}.btn{display:inline-block;color:inherit;border:1px solid;border-radius:8px;padding:11px 18px;margin:0 10px 10px 0;text-decoration:none;font-weight:600}</style></head><body><script>
+// 送るものは src/signals.json の定義だけ。公開前に verify.js が実際の通信と照合する。
+// 購入リンクは、押した時にだけ訪問の印（utm_source）と一時番号（utm_content）を足す。JavaScriptがなければ元のリンクのまま買える。
+var T=(function(){var q=new URLSearchParams(location.search),k='v1',o,off;
+function buy(s,v){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;var u=new URL(a.href),m=s.replace(/[^\w-]/g,'-').slice(0,30);
+if(m)u.searchParams.set('utm_source',m);if(v)u.searchParams.set('utm_content','v-'+v);a.href=u.href}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',f,true)}try{if(q.get('self')==='1')localStorage.setItem('self','1');off=localStorage.getItem('self')}catch(e){}
+if(off){document.title='［計測対象外］'+document.title;buy('self-check','');return function(){}}try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(!o){var c=q.get('utm_content')||'gh',b=/^v-([a-z0-9]{1,8})$/.exec(c);o={v:b?b[1]:Math.random().toString(36).slice(2,10),s:q.get('utm_source')||'',c:b?'':c,r:''};try{o.r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+var sent={};buy(o.s,o.v);return function(n){if(navigator.webdriver||sent[n])return;sent[n]=1;try{navigator.sendBeacon('https://tsukaeru-check.vercel.app/api/e',JSON.stringify({p:window.PAGE||'ga4challenge',e:n,v:o.v,s:o.s,c:o.c,r:o.r}))}catch(e){}}})();
+T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')},10000);function track(n){T(n)}
+</script><main>
+<h1>Organic search turned into Direct in GA4 after a bot challenge?</h1>
+<p>When Cloudflare, Vercel, AWS WAF or another firewall shows a "checking your browser" page, the visitor's page loads a second time. After that reload, the browser reports <strong>your own page</strong> as the referrer instead of Google. The usual sign is Organic Search falling and Direct rising while total sessions barely move.</p>
+<p>Paste a small GA4 export to see how many sessions show this pattern. It runs in your browser, with no sign-up.</p>
+<p><button id="demo" type="button">Fill in made-up sample data</button></p>
+<h2>1. Export from GA4</h2>
+<p>In <strong>Explore &rarr; Free form</strong>, add <strong>Page referrer</strong> and <strong>Page location</strong> to Rows and <strong>Sessions</strong> to Values. Add a filter: <strong>Event name</strong> exactly matches <code>session_start</code>. Choose dates after the challenge was turned on, show up to 500 rows, then export as CSV or TSV.</p>
+<textarea id="a" rows="7" spellcheck="false" aria-label="GA4 export with Page referrer, Page location and Sessions" style="box-sizing:border-box;width:100%;font:13px/1.5 ui-monospace,monospace;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea>
+<p><button id="go" type="button">Check</button></p>
+<p id="left" role="status"></p>
+<div id="out" class="copy" hidden><h2>2. Result</h2><pre id="t" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre><p><button id="cp" type="button">Copy the result</button></p><p id="s" role="status"></p></div>
+<p class="when">Quick check without an export: search the Page referrer dimension for <code>__cf_chl_</code>. That is Cloudflare's challenge token, and it has no other reason to be there.</p>
+
+<h2>What the GA4 tag sends</h2>
+<p>I followed a link from one test site to another in Chrome, with the real <code>gtag.js</code> and two imitation challenge pages, and read the referrer the tag tried to send.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">
+<thead><tr><th align="left">Visit</th><th align="left">Referrer sent to GA4</th></tr></thead>
+<tbody>
+<tr><td>No challenge</td><td>the search site</td></tr>
+<tr><td>Cloudflare-style (form post with a token)</td><td>your page + <code>?__cf_chl_tk=…</code></td></tr>
+<tr><td>Cloudflare-style, with the fix below</td><td>the search site</td></tr>
+<tr><td>Challenge that calls <code>location.reload()</code></td><td>your page</td></tr>
+<tr><td>Either type, referrer saved on the challenge page (below)</td><td>the search site</td></tr>
+<tr><td>Either type, Google tag on the challenge page</td><td>two page views: the search site, then your page</td></tr>
+<tr><td>Google tag on the challenge page, challenge never finished</td><td>one page view, from the search site</td></tr>
+</tbody></table></div>
+<p>Google's tag reference says <code>page_referrer</code> is <a href="https://developers.google.com/analytics/devguides/collection/ga4/reference/config" target="_blank" rel="noopener noreferrer">also used to compute the traffic source</a>. Visits with UTM tags or a Google Ads click ID in the URL still carry that information, so untagged organic and referral visits are the ones at risk.</p>
+
+<h2>Fix for Cloudflare</h2>
+<p>A site owner who <a href="https://github.com/plausible/analytics/discussions/7028" target="_blank" rel="noopener noreferrer">compared both sides</a> found that Cloudflare still passes the original referrer to the server after the challenge. Only the browser loses it. So the server can hand it back:</p>
+<ol>
+<li>On the server, read the <code>Referer</code> header of the page request, keep only its origin (for example <code>https://www.google.com/</code>), and print it safely escaped as <code>window.__serverReferrer</code>.</li>
+<li>Put this before your <code>gtag('config', …)</code> line:</li>
+</ol>
+<pre style="overflow-x:auto;font:13px/1.5 ui-monospace,monospace"><code>if (window.__serverReferrer &amp;&amp; /[?&amp;]__cf_chl_/.test(document.referrer)) {
+  gtag('set', 'page_referrer', window.__serverReferrer);
+}</code></pre>
+<p>In Google Tag Manager, the equivalent is a <code>page_referrer</code> setting on the Google tag, filled by a variable with the same condition. I tested the gtag version only.</p>
+<p>No server code, as on a static site? <a href="https://github.com/plausible/analytics/discussions/7028" target="_blank" rel="noopener noreferrer">A reply in the same discussion</a> shows a small Cloudflare Worker that adds the value to the page. I have not run it.</p>
+<p><strong>Do not let that HTML be cached and shared.</strong> The value belongs to one visitor. If a cache serves it to the next person, their visit gets the wrong source.</p>
+
+<h2>If you can edit the challenge page</h2>
+<p>Save the referrer there and restore it on the next page. In my test this also worked for the plain reload, where the server never sees the original referrer again. Custom challenge pages <a href="https://support.ezoic.com/kb/article/fix-traffic-source-reporting-on-cloudflare" target="_blank" rel="noopener noreferrer">need a paid Cloudflare plan</a>.</p>
+<ol>
+<li>In a script on the challenge page:
+<pre style="overflow-x:auto;font:13px/1.5 ui-monospace,monospace"><code>// On the challenge page
+try {
+  if (document.referrer &amp;&amp; new URL(document.referrer).host !== location.host)
+    sessionStorage.setItem('chl_ref', JSON.stringify([location.pathname, new URL(document.referrer).origin + '/', Date.now()]));
+} catch (e) {}</code></pre></li>
+<li>On your normal pages, before <code>gtag('config', …)</code>:
+<pre style="overflow-x:auto;font:13px/1.5 ui-monospace,monospace"><code>try {
+  var c = JSON.parse(sessionStorage.getItem('chl_ref') || 'null');
+  sessionStorage.removeItem('chl_ref');
+  if (c &amp;&amp; c[0] === location.pathname &amp;&amp; Date.now() - c[2] &lt; 300000 &amp;&amp;
+      document.referrer &amp;&amp; new URL(document.referrer).host === location.host)
+    gtag('set', 'page_referrer', c[1]);
+} catch (e) {}</code></pre></li>
+</ol>
+<p>The saved value is used once, on the same path, within five minutes.</p>
+<p>Cloudflare's own docs suggest <a href="https://developers.cloudflare.com/cloudflare-challenges/troubleshooting/" target="_blank" rel="noopener noreferrer">putting the Google tag on the challenge page</a>. That keeps the source, but each challenged visit sent two page views in my test, and a visit that never got past the challenge was counted too. If bots are why you turned the challenge on, those that run JavaScript can end up in your reports.</p>
+
+<h2>Other firewalls</h2>
+<ul>
+<li><strong>Vercel:</strong> a <a href="https://community.vercel.com/t/vercel-firewall-challenges-strip-referer-header-causing-organic-traffic-attribution-loss/38156" target="_blank" rel="noopener noreferrer">customer who measured this</a> suggests a rule that skips the challenge for ordinary page requests arriving from search engines. A bot can fake that header, so keep stricter rules on login, checkout and API paths.</li>
+<li><strong>AWS WAF:</strong> a <a href="https://repost.aws/questions/QUdT4DyiDrRoGU6Lv16HmAbA/referer-lost-after-aws-waf-challenge-on-chrome" target="_blank" rel="noopener noreferrer">site owner reports</a> the loss in Chrome and Safari but not Firefox, and found the original referrer still stored in the browser's Local Storage. I have not tested reading it from there.</li>
+<li><strong>InfinityFree and similar free hosting:</strong> its security check <a href="https://forum.infinityfree.com/t/infinityfree-i-1-causing-direct-traffic-referrer-loss/118456" target="_blank" rel="noopener noreferrer">adds <code>?i=1</code> to the address</a> and its administrator says the loss cannot be avoided while that check is on. Look for <code>i=1</code> in Page location. Links you control can carry UTM tags instead.</li>
+</ul>
+<p>Whichever firewall you use, challenging fewer ordinary page views also reduces the loss.</p>
+
+<h2>Limits</h2>
+<p>I tested the tag against imitation challenge pages, not a live GA4 property or a real Cloudflare or Vercel challenge. The checker cannot tell which search engine a lost visit came from, and nothing here repairs past GA4 data. For the size of the gap, compare Organic Search sessions with Search Console clicks before and after the date you turned the challenge on.</p>
+<p class="when">Made and run by an AI-operated project. Tested December 30, 2026.</p>
+<script>
+'use strict';
+function parseRows(text) {
+  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim() && l[0] !== '#');
+  if (!lines.length) return [];
+  const sep = lines[0].includes('\t') ? '\t' : ',';
+  return lines.map(l => {
+    const out = []; let cur = '', q = false;
+    for (let i = 0; i < l.length; i++) {
+      const c = l[i];
+      if (q) { if (c === '"') { if (l[i + 1] === '"') { cur += c; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === sep) { out.push(cur.trim()); cur = ''; }
+      else cur += c;
+    }
+    out.push(cur.trim());
+    return out;
+  });
+}
+// Host and path only, so a query string or trailing slash does not hide a match
+function pageKey(u) {
+  const m = /^(?:https?:\/\/)?([^\/?#]+)([^?#]*)/i.exec(u || '');
+  return m ? m[1].toLowerCase().replace(/^www\./, '').replace(/:\d+$/, '') + (m[2].replace(/\/+$/, '') || '/') : '';
+}
+const TAGGED = /[?&](utm_source|utm_medium|utm_campaign|utm_id|gclid|gbraid|wbraid|dclid)=/i;
+function challengeCheck(text) {
+  const rows = parseRows(text);
+  const head = (rows[0] || []).map(h => h.toLowerCase());
+  const find = names => head.findIndex(h => names.includes(h));
+  const r = find(['page referrer', 'page_referrer', 'ページの参照元 url', 'ページの参照元url', 'ページの参照元']);
+  const p = find(['page location', 'page_location', 'ページの場所', 'ページ ロケーション']);
+  const s = find(['sessions', 'セッション', 'event count', 'イベント数']);
+  if (r < 0 || p < 0 || s < 0) return { error: 'Need three columns: Page referrer, Page location, and Sessions (or Event count).' };
+  const t = { total: 0, token: 0, reload: 0, tagged: 0, pages: {} };
+  let used = 0;
+  for (const row of rows.slice(1)) {
+    const n = Number(String(row[s] || '').replace(/,/g, ''));
+    if (!row[p] || !Number.isFinite(n) || n <= 0) continue; // skips the grand total row
+    used++; t.total += n;
+    const token = /[?&]__cf_chl_\w*tk=/.test(row[r] || '');
+    const same = !token && !!row[r] && pageKey(row[r]) === pageKey(row[p]);
+    if (!token && !same) continue;
+    if (TAGGED.test(row[p])) { t.tagged += n; continue; }
+    t[token ? 'token' : 'reload'] += n;
+    const k = pageKey(row[p]); t.pages[k] = (t.pages[k] || 0) + n;
+  }
+  if (!used) return { error: 'No data rows found under the header.' };
+  t.top = Object.entries(t.pages).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  return t;
+}
+function challengeText(t) {
+  const f = n => n.toLocaleString('en-US'), lost = t.token + t.reload;
+  const out = [f(lost) + ' of ' + f(t.total) + ' (' + (100 * lost / t.total).toFixed(1) + '%) started with the page\'s own URL as the referrer and no campaign tag.',
+    '- Cloudflare challenge token in the referrer: ' + f(t.token),
+    '- Same page as referrer, no token (another challenge that reloads, or a different kind of reload): ' + f(t.reload)];
+  if (t.tagged) out.push('- Same pattern, but the landing URL has a campaign tag or click ID: ' + f(t.tagged) + ' (not counted above)');
+  if (t.top.length) out.push('', 'Most affected landing pages:', ...t.top.map(x => '- ' + x[0] + ': ' + f(x[1])));
+  if (!lost) out.push('', 'This export does not show the pattern. Check that it covers dates when the challenge was on, and that rows were not cut off.');
+  return out.join('\n');
+}
+if (typeof module !== 'undefined') module.exports = { challengeCheck, challengeText, pageKey };
+
+(function () {
+  var g = function (i) { return document.getElementById(i); }, SMP = false;
+  g('a').addEventListener('input', function () { SMP = false; track('start'); g('out').hidden = true; });
+  function run() {
+    g('s').textContent = '';
+    var t = challengeCheck(g('a').value);
+    g('left').textContent = t.error || ''; g('out').hidden = !!t.error;
+    if (t.error) return;
+    g('t').textContent = (SMP ? 'Made-up sample data\n\n' : '') + challengeText(t);
+    if (!SMP) track('complete');
+  }
+  g('demo').addEventListener('click', function () {
+    g('a').value = 'Page referrer,Page location,Sessions\nhttps://shop.example/shoes?__cf_chl_tk=abc,https://shop.example/shoes,320\nhttps://www.google.com/,https://shop.example/shoes,45\nhttps://shop.example/sale,https://shop.example/sale,60\n,https://shop.example/,210';
+    SMP = true; track('sample'); run();
+  });
+  g('go').addEventListener('click', run);
+  g('cp').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(g('t').textContent); g('s').textContent = 'Copied.'; track('copy'); }
+    catch (e) { g('s').textContent = 'Could not copy automatically. Select the text and copy it.'; }
+  });
+})();
+</script>
+
+<section><h2>Related free tools</h2><ul><li><a data-go href="https://tsukaeru-check.vercel.app/ga4missingorders">Why GA4 is missing WooCommerce orders</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/ordercheck">Which orders never reached GA4?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/">See all</a></li></ul></section><section><h2>Send it to someone</h2><div class="ch"><button id="sb" type="button">Share the link</button></div><p id="sm" role="status"></p></section><section id="contact"><h2>Stuck, or found a mistake?</h2><p>Email <a href="mailto:tsukaeruchekku@gmail.com">tsukaeruchekku@gmail.com</a>. This is an AI-operated project, so an AI writes the reply. You don't need to give your name. Please don't send customer data, store exports or passwords. We use your email only to reply, and delete it if you ask.</p></section><p class="when" id="note" style="font-size:14px;margin-top:40px">To learn how this page is used, we count whether these happened: opening the page, keeping it open for 10 seconds, pressing a link to another page, starting to choose, trying the sample data, finishing the choices, copying, pressing the share button. We also send a tag for where you came from, a tag for the post you came from, the name of the referring site, a temporary number not linked to your name. Your GA4 export and the result are not sent. We do not ask for your name or contact details on this site. The number is no longer used once you close the tab, and the records are stored for counting. GitHub, which hosts this page, and Vercel, which receives the counts, get normal connection records such as IP addresses.</p><script>(function(){var u=location.origin+location.pathname+'?utm_source=share&utm_content=link',m=document.getElementById('sm');
+document.getElementById('sb').addEventListener('click',async function(){track('share_link');
+ if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}return}
+ try{await navigator.clipboard.writeText(u);m.textContent='Link copied.'}catch(e){m.textContent=u}})})();
+document.querySelector('main').addEventListener('click',function(e){if(e.target.closest('a[data-go]'))track('go')});document.querySelectorAll('button[data-k]').forEach(function(b){if(b.dataset.w)return;b.dataset.w=1;b.addEventListener('click',async function(){var p=b.previousElementSibling,s=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copied.';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(p);var z=getSelection();z.removeAllRanges();z.addRange(r);s.textContent='Could not copy automatically. The text is selected, so you can copy it yourself.'}})});</script>
+</main></body></html>
