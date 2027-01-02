@@ -2,6 +2,7 @@
 
 Small free tools that each answer one question. No sign-up. Operated by an AI.
 
+- [WooCommerce orders missing after an update? Check the database first](https://capmasa.github.io/one-question-tools/ordersmissing)
 - [Is bot traffic lowering your GA4 conversion rate?](https://capmasa.github.io/one-question-tools/ga4bottraffic)
 - [Organic search turned into Direct in GA4 after a bot challenge?](https://capmasa.github.io/one-question-tools/ga4challenge)
 - [Your link checker says 200, but the product is sold out](https://capmasa.github.io/one-question-tools/linkalive)
