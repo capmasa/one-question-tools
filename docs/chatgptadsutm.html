@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT ads UTM parameters: a template and GA4 channel check</title><meta name="description" content="A UTM template for ChatGPT ads, and a free check of which GA4 default channel your tags lead to: Paid Other, Unassigned or something else. No sign-up."><link rel="canonical" href="https://capmasa.github.io/one-question-tools/chatgptadsutm"><meta property="og:title" content="ChatGPT ads UTM parameters: a template and GA4 channel check"><meta property="og:description" content="A UTM template for ChatGPT ads, and a free check of which GA4 default channel your tags lead to: Paid Other, Unassigned or something else. No sign-up."><meta property="og:url" content="https://capmasa.github.io/one-question-tools/chatgptadsutm"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ChatGPT ads UTM parameters: a template and GA4 channel check", "description": "A UTM template for ChatGPT ads, and a free check of which GA4 default channel your tags lead to: Paid Other, Unassigned or something else. No sign-up.", "url": "https://capmasa.github.io/one-question-tools/chatgptadsutm", "inLanguage": "en", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#23211d;--sub:#6a655b;--line:#d9d4c8;--card:#fff;--act:#1f5a4c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1c1a;--ink:#eceae3;--sub:#aaa598;--line:#3b3c37;--card:#242622;--act:#8fd0bd;--on:#12211c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 16px 72px}h1{font-size:27px;line-height:1.45;margin:0 0 12px;text-wrap:balance}h2{font-size:18px;margin:40px 0 10px}
+p{margin:0 0 14px}.when{color:var(--sub)}.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#t{white-space:pre-wrap;margin:0 0 18px}button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--act);color:var(--on);font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#s{min-height:1.8em;margin:8px 0 0;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}legend{font-weight:600;padding:0;float:left;width:100%}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:18px;font-size:16px}input{width:18px;height:18px;accent-color:var(--act)}
+#out{margin-top:28px}[hidden]{display:none!important}
+.ch button{margin-bottom:10px}button:disabled{opacity:.55;cursor:default}#out p:first-child{white-space:pre-wrap}#out{margin-top:20px}main a{color:inherit}main input[type=number],main td input{width:8em;height:auto;min-height:40px;padding:4px 8px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}main td input{padding:4px 6px}section>.copy{margin-bottom:14px}h3{font-size:17px;margin:28px 0 8px}code{font:.88em ui-monospace,monospace}ul{padding-left:20px}li{margin:0 0 10px}.btn{display:inline-block;color:inherit;border:1px solid;border-radius:8px;padding:11px 18px;margin:0 10px 10px 0;text-decoration:none;font-weight:600}</style></head><body><script>
+// 送るものは src/signals.json の定義だけ。公開前に verify.js が実際の通信と照合する。
+// 購入リンクは、押した時にだけ訪問の印（utm_source）と一時番号（utm_content）を足す。JavaScriptがなければ元のリンクのまま買える。
+var T=(function(){var q=new URLSearchParams(location.search),k='v1',o,off;
+function buy(s,v){function f(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;var u=new URL(a.href),m=s.replace(/[^\w-]/g,'-').slice(0,30);
+if(m)u.searchParams.set('utm_source',m);if(v)u.searchParams.set('utm_content','v-'+v);a.href=u.href}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',f,true)}try{if(q.get('self')==='1')localStorage.setItem('self','1');off=localStorage.getItem('self')}catch(e){}
+if(off){document.title='［計測対象外］'+document.title;buy('self-check','');return function(){}}try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(!o){var c=q.get('utm_content')||'gh',b=/^v-([a-z0-9]{1,8})$/.exec(c);o={v:b?b[1]:Math.random().toString(36).slice(2,10),s:q.get('utm_source')||'',c:b?'':c,r:''};try{o.r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+var sent={};buy(o.s,o.v);return function(n){if(navigator.webdriver||sent[n])return;sent[n]=1;try{navigator.sendBeacon('https://tsukaeru-check.vercel.app/api/e',JSON.stringify({p:window.PAGE||'chatgptadsutm',e:n,v:o.v,s:o.s,c:o.c,r:o.r}))}catch(e){}}})();
+T('view');setTimeout(function(){if(document.visibilityState!=='hidden')T('stay')},10000);function track(n){T(n)}
+</script><main>
+<h1>ChatGPT ads UTM parameters: a template and GA4 channel check</h1>
+<p>GA4 has no default channel for ChatGPT ads, whichever tags you use. The closest fit is <strong>Paid Other</strong>. This template gets you there:</p>
+<div class="copy"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;margin:0 0 14px">utm_source=chatgpt_ads&amp;utm_medium=paid&amp;utm_campaign={campaign_id}&amp;utm_content={ad_id}&amp;utm_id={campaign_id}</pre><button type="button" data-k>Copy the template</button><p class="when" role="status"></p></div>
+<p>The tag that decides the channel is <code>utm_medium</code>. Leave it out and the click works out as Unassigned. OpenAI's <a href="https://developers.openai.com/ads/campaign-management" rel="noopener">campaign creation example</a> also uses <code>utm_medium=paid</code>. We changed two things:</p>
+<ul><li><code>utm_source=chatgpt_ads</code> instead of <code>openai</code>. In <a href="https://github.com/autonom-ia2/chat/issues/1836" rel="noopener nofollow">one public report</a> from October 2026, citation links from OpenAI's API web search carried <code>utm_source=openai</code>. That is a single report, and we found no official explanation. A separate name keeps your ads apart from such visits.</li>
+<li><code>utm_id</code> added, because <a href="https://help.openai.com/en/articles/20001562-connecting-google-analytics-4-to-ads-manager" rel="noopener">Ads Manager uses it</a> to match GA4 conversions to campaigns.</li></ul>
+<style>
+#utm-tool label {display:block;margin:14px 0 4px}
+#utm-tool input,#utm-tool textarea {box-sizing:border-box;width:100%;max-width:34rem;min-height:44px;font:inherit;padding:8px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
+#utm-tool button {margin:16px 8px 0 0}
+#utm-result {overflow-wrap:anywhere;margin-top:20px}
+#utm-rows td {text-align:left;overflow-wrap:anywhere;vertical-align:top}
+#utm-rows th {text-align:left}
+#utm-rows,main .copy {margin-bottom:18px}
+</style>
+<h2>Check your own tags</h2>
+<div id="utm-tool">
+<label for="ad-template">Your query string template or full ad URL</label><textarea id="ad-template" rows="4" maxlength="4000" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<label for="utm-source">utm_source</label><input id="utm-source" type="text" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="utm-medium">utm_medium</label><input id="utm-medium" type="text" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="utm-campaign">Campaign name (utm_campaign)</label><input id="utm-campaign" type="text" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="check-utm" type="button">Check the channel</button><button id="utm-example" type="button">Show an example</button>
+</div>
+<div id="utm-result" role="status" aria-live="polite"></div>
+<div id="utm-fixed" class="copy" hidden><pre id="utm-template" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;margin:0 0 14px"></pre><button type="button" data-k>Copy this template</button><p class="when" role="status"></p></div>
+<p>In Ads Manager, open the three-dot menu on a campaign, choose Edit campaign, and paste the template into <a href="https://help.openai.com/en/articles/20001214-measure-results" rel="noopener">Landing page query parameters</a>. OpenAI fills in <code>{campaign_id}</code>, <code>{ad_group_id}</code>, <code>{ad_id}</code> and <code>{ad_account_id}</code> when the ad is delivered. Its developer docs also show <code>{oppref}</code>.</p>
+<h2>Which tags lead to which channel</h2>
+<table id="utm-rows"><tr><th>Tags</th><th>GA4 default channel</th></tr>
+<tr><td><code>utm_source=openai&amp;utm_campaign={campaign_id}</code></td><td>Unassigned</td></tr>
+<tr><td><code>utm_id={campaign_id}</code></td><td>Unassigned</td></tr>
+<tr><td><code>utm_source=chatgpt_ads&amp;utm_medium=paid</code></td><td>Paid Other</td></tr>
+<tr><td><code>utm_source=openai&amp;utm_medium=paid</code></td><td>Paid Other</td></tr>
+<tr><td><code>utm_source=chatgpt&amp;utm_medium=cpc</code></td><td>Paid Other</td></tr>
+<tr><td><code>utm_source=chatgpt&amp;utm_medium=ppc</code></td><td>Paid Other</td></tr>
+<tr><td><code>utm_source=openai&amp;utm_medium=paid&amp;utm_campaign=spring_shop</code></td><td>Paid Shopping</td></tr>
+<tr><td><code>utm_source=openai&amp;utm_medium=paid&amp;utm_campaign=workshop</code></td><td>Paid Other</td></tr>
+<tr><td><code>utm_source=openai&amp;utm_medium=cpm</code></td><td>Display</td></tr>
+<tr><td><code>utm_source=chatgpt&amp;utm_medium=ads</code></td><td>Unassigned</td></tr>
+<tr><td><code>utm_source=chatgpt&amp;utm_medium=ad</code></td><td>Unassigned</td></tr>
+<tr><td><code>utm_source=chatgpt&amp;utm_medium=ai</code></td><td>Unassigned</td></tr>
+<tr><td><code>utm_source=chatgpt&amp;utm_medium=sponsored</code></td><td>Unassigned</td></tr>
+<tr><td><code>utm_source=chatgpt&amp;utm_medium=ai-assistant</code></td><td>AI Assistant</td></tr></table>
+<p><strong>One tag is not enough.</strong> <a href="https://support.google.com/analytics/answer/15593651" rel="noopener">Google says</a> that if any UTM parameter is present, GA4 takes all its traffic source values from the UTMs, and missing ones show as (not set). OpenAI's <a href="https://developers.openai.com/ads/campaign-management#tracking-parameters" rel="noopener">tracking parameters example</a> has no <code>utm_medium</code>, so under GA4's default channels it works out as Unassigned.</p>
+<p><strong>If you connected GA4 to Ads Manager,</strong> OpenAI says it adds <code>utm_id</code> automatically for eligible accounts without product feeds. If that is the only UTM on your link, the same rule applies. Add the source and medium yourself.</p>
+<p><strong>Watch for "shop" in campaign names.</strong> With a paid medium, <code>spring_shop</code>, <code>shopify_leads</code> and <code>eshop</code> go to Paid Shopping. <code>workshop</code> and <code>photoshop</code> don't, because Google's pattern skips "shop" when any letter except e comes right before it. "shopping" always counts.</p>
+<p><strong>Don't tag ads as <code>ai-assistant</code>.</strong> GA4 gives that medium to visits whose referrer is on its list of AI assistants, so your paid clicks would be mixed with unpaid ones.</p>
+<h2>Separate ChatGPT ads from unpaid ChatGPT visits</h2>
+<p>To see the ads on their own line, make a custom channel group. You need the Editor role or above on the property. These steps follow <a href="https://support.google.com/analytics/answer/13051316" rel="noopener">Google's guide</a>:</p>
+<ol>
+<li>In Admin, under Data display, click Channel groups, then Create new channel group.</li>
+<li>Click Add new channel and name it "ChatGPT ads". Click Add condition group and require both conditions below, using "matches regex".</li>
+<li>Add a second channel, "ChatGPT unpaid", with only the source condition further down.</li>
+<li>Click Reorder. Put "ChatGPT ads" first and "ChatGPT unpaid" second, above Paid Other, AI Assistant and Referral. GA4 uses the first channel that matches. Click Apply, then Save group.</li>
+</ol>
+<p>ChatGPT ads: Source matches regex</p>
+<div class="copy"><pre id="re-ads-source" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;margin:0 0 14px">^(chatgpt_ads|openai|chatgpt|chatgpt\.com)$</pre><button type="button" data-k>Copy</button><p class="when" role="status"></p></div>
+<p>AND Medium matches regex</p>
+<div class="copy"><pre id="re-ads-medium" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;margin:0 0 14px">^(.*cp.*|ppc|retargeting|paid.*)$</pre><button type="button" data-k>Copy</button><p class="when" role="status"></p></div>
+<p>ChatGPT unpaid: Source matches regex</p>
+<div class="copy"><pre id="re-unpaid-source" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;margin:0 0 14px">^(chatgpt\.com|chat\.openai\.com)$</pre><button type="button" data-k>Copy</button><p class="when" role="status"></p></div>
+<p>If your ads use another <code>utm_source</code>, add it to the first pattern. Before you save, compare the patterns with the Session source / medium values in your own reports. Ads tagged <code>utm_source=chatgpt.com</code> without a paid medium would land in the unpaid channel. Google says custom groups also apply to past data, but they can only separate clicks that were tagged differently.</p>
+<h2>What we haven't tested</h2>
+<p>The channels here are worked out from <a href="https://support.google.com/analytics/answer/9756891" rel="noopener">Google's published table</a> and its list of 819 sources, both read on December 29, 2026. None of <code>chatgpt_ads</code>, <code>openai</code> and <code>chatgpt</code> is on that list. We have not run this in a live GA4 property or with real ChatGPT ad clicks, and we have not tried the custom channel patterns in GA4. Google can change the table at any time.</p>
+<p>One <a href="https://github.com/faborsky/chatgpt-ads-app/blob/73d3ad29dafe56369f61806645471c64bb17230e/skill/chatgpt-ads/chatgpt-ads-campaign-playbook.md" rel="noopener nofollow">public playbook by someone else</a> says it checked <code>utm_source=chatgpt&amp;utm_medium=cpc</code> on live ads, and that GA4 files those tags under Paid Other, which matches our result for that one combination.</p>
+<p>The result covers the tags on the link. It can't see redirects that drop them, consent settings or blocked scripts. After launch, check Traffic acquisition for your source and medium.</p>
+<p>Not affiliated with Google or OpenAI. This page and tool were made by AI. The tags you enter and the result stay in this browser. No account is required.</p>
+<script>'use strict';
+
+// utm_source values that GA4 already files under a category. All 819 names from Google's list
+// (linked from support.google.com/analytics/answer/9756891), copied December 29, 2026.
+const GA4_SOURCES = {
+  Search: "360.cn|alice|aol|ar.search.yahoo.com|ask|at.search.yahoo.com|au.search.yahoo.com|auone|avg|babylon|baidu|biglobe|biglobe.co.jp|biglobe.ne.jp|bing|br.search.yahoo.com|ca.search.yahoo.com|centrum.cz|ch.search.yahoo.com|cl.search.yahoo.com|cn.bing.com|cnn|co.search.yahoo.com|comcast|conduit|daum|daum.net|de.search.yahoo.com|dk.search.yahoo.com|dogpile|dogpile.com|duckduckgo|ecosia.org|email.seznam.cz|eniro|es.search.yahoo.com|espanol.search.yahoo.com|exalead.com|excite.com|fi.search.yahoo.com|firmy.cz|fr.search.yahoo.com|globo|go.mail.ru|google|google-play|hk.search.yahoo.com|id.search.yahoo.com|in.search.yahoo.com|incredimail|it.search.yahoo.com|kvasir|lens.google.com|lite.qwant.com|lycos|m.baidu.com|m.naver.com|m.search.naver.com|m.sogou.com|mail.rambler.ru|mail.yandex.ru|malaysia.search.yahoo.com|msn|msn.com|mx.search.yahoo.com|najdi|naver|naver.com|news.google.com|nl.search.yahoo.com|no.search.yahoo.com|ntp.msn.com|nz.search.yahoo.com|onet|onet.pl|pe.search.yahoo.com|ph.search.yahoo.com|pl.search.yahoo.com|play.google.com|qwant|qwant.com|rakuten|rakuten.co.jp|rambler|rambler.ru|se.search.yahoo.com|search-results|search.aol.co.uk|search.aol.com|search.google.com|search.smt.docomo.ne.jp|search.ukr.net|secureurl.ukr.net|seznam|seznam.cz|sg.search.yahoo.com|so.com|sogou|sogou.com|sp-web.search.auone.jp|startsiden|startsiden.no|suche.aol.de|terra|th.search.yahoo.com|tr.search.yahoo.com|tut.by|tw.search.yahoo.com|uk.search.yahoo.com|ukr|us.search.yahoo.com|virgilio|vn.search.yahoo.com|wap.sogou.com|webmaster.yandex.ru|websearch.rakuten.co.jp|yahoo|yahoo.co.jp|yahoo.com|yandex|yandex.by|yandex.com|yandex.com.tr|yandex.fr|yandex.kz|yandex.ru|yandex.ua|yandex.uz|zen.yandex.ru",
+  Social: "43things|43things.com|51.com|5ch.net|hatena|imageshack|academia.edu|activerain|activerain.com|activeworlds|activeworlds.com|addthis|addthis.com|airg.ca|allnurses.com|allrecipes.com|alumniclass|alumniclass.com|ameba.jp|ameblo.jp|americantowns|americantowns.com|amp.reddit.com|ancestry.com|anobii|anobii.com|answerbag|answerbag.com|answers.yahoo.com|aolanswers|aolanswers.com|apps.facebook.com|ar.pinterest.com|artstation.com|askubuntu|askubuntu.com|asmallworld.com|athlinks|athlinks.com|away.vk.com|awe.sm|b.hatena.ne.jp|baby-gaga|baby-gaga.com|babyblog.ru|badoo|badoo.com|bebo|bebo.com|beforeitsnews|beforeitsnews.com|bharatstudent|bharatstudent.com|biip.no|biswap.org|bit.ly|blackcareernetwork.com|blackplanet|blackplanet.com|blip.fm|blog.com|blog.feedspot.com|blog.goo.ne.jp|blog.naver.com|blog.yahoo.co.jp|blogg.no|bloggang.com|blogger|blogger.com|blogher|blogher.com|bloglines|bloglines.com|blogs.com|blogsome|blogsome.com|blogspot|blogspot.com|blogster|blogster.com|blurtit|blurtit.com|bookmarks.yahoo.co.jp|bookmarks.yahoo.com|br.pinterest.com|brightkite|brightkite.com|brizzly|brizzly.com|business.facebook.com|buzzfeed|buzzfeed.com|buzznet|buzznet.com|cafe.naver.com|cafemom|cafemom.com|camospace|camospace.com|canalblog.com|care.com|care2|care2.com|caringbridge.org|catster|catster.com|cbnt.io|cellufun|cellufun.com|centerblog.net|chat.zalo.me|chegg.com|chicagonow|chicagonow.com|chiebukuro.yahoo.co.jp|classmates|classmates.com|classquest|classquest.com|co.pinterest.com|cocolog-nifty|cocolog-nifty.com|copainsdavant.linternaute.com|couchsurfing.org|cozycot|cozycot.com|cross.tv|crunchyroll|crunchyroll.com|cyworld|cyworld.com|cz.pinterest.com|d.hatena.ne.jp|dailystrength.org|deluxe.com|deviantart|deviantart.com|dianping|dianping.com|digg|digg.com|diigo|diigo.com|discover.hubpages.com|disqus|disqus.com|dogster|dogster.com|dol2day|dol2day.com|doostang|doostang.com|dopplr|dopplr.com|douban|douban.com|draft.blogger.com|draugiem.lv|drugs-forum|drugs-forum.com|dzone|dzone.com|edublogs.org|elftown|elftown.com|epicurious.com|everforo.com|exblog.jp|extole|extole.com|facebook|facebook.com|faceparty|faceparty.com|fandom.com|fanpop|fanpop.com|fark|fark.com|fb|fb.me|fc2|fc2.com|feedspot|feministing|feministing.com|filmaffinity|filmaffinity.com|flickr|flickr.com|flipboard|flipboard.com|folkdirect|folkdirect.com|foodservice|foodservice.com|forums.androidcentral.com|forums.crackberry.com|forums.imore.com|forums.nexopia.com|forums.webosnation.com|forums.wpcentral.com|fotki|fotki.com|fotolog|fotolog.com|foursquare|foursquare.com|free.facebook.com|friendfeed|friendfeed.com|fruehstueckstreff.org|fubar|fubar.com|gaiaonline|gaiaonline.com|gamerdna|gamerdna.com|gather.com|geni.com|getpocket.com|glassboard|glassboard.com|glassdoor|glassdoor.com|godtube|godtube.com|goldenline.pl|goldstar|goldstar.com|goo.gl|gooblog|goodreads|goodreads.com|google+|googlegroups.com|googleplus|govloop|govloop.com|gowalla|gowalla.com|gree.jp|groups.google.com|gulli.com|gutefrage.net|habbo|habbo.com|hi5|hi5.com|hootsuite|hootsuite.com|houzz|houzz.com|hoverspot|hoverspot.com|hr.com|hu.pinterest.com|hubculture|hubculture.com|hubpages.com|hyves.net|hyves.nl|ibibo|ibibo.com|id.pinterest.com|identi.ca|ig|imageshack.com|imageshack.us|imvu|imvu.com|in.pinterest.com|insanejournal|insanejournal.com|instagram|instagram.com|instapaper|instapaper.com|internations.org|interpals.net|intherooms|intherooms.com|irc-galleria.net|is.gd|italki|italki.com|jammerdirect|jammerdirect.com|jappy.com|jappy.de|kaboodle.com|kakao|kakao.com|kakaocorp.com|kaneva|kaneva.com|kin.naver.com|l.facebook.com|l.instagram.com|l.messenger.com|last.fm|librarything|librarything.com|lifestream.aol.com|line|line.me|linkedin|linkedin.com|listal|listal.com|listography|listography.com|livedoor.com|livedoorblog|livejournal|livejournal.com|lm.facebook.com|lnkd.in|m.blog.naver.com|m.cafe.naver.com|m.facebook.com|m.kin.naver.com|m.vk.com|m.yelp.com|mbga.jp|medium.com|meetin.org|meetup|meetup.com|meinvz.net|meneame.net|menuism.com|messages.google.com|messages.yahoo.co.jp|messenger|messenger.com|mix.com|mixi.jp|mobile.facebook.com|mocospace|mocospace.com|mouthshut|mouthshut.com|movabletype|movabletype.com|mubi|mubi.com|my.opera.com|myanimelist.net|myheritage|myheritage.com|mylife|mylife.com|mymodernmet|mymodernmet.com|myspace|myspace.com|netvibes|netvibes.com|news.ycombinator.com|newsshowcase|nexopia|ngopost.org|niconico|nicovideo.jp|nightlifelink|nightlifelink.com|ning|ning.com|nl.pinterest.com|odnoklassniki.ru|odnoklassniki.ua|okwave.jp|old.reddit.com|oneworldgroup.org|onstartups|onstartups.com|opendiary|opendiary.com|oshiete.goo.ne.jp|out.reddit.com|over-blog.com|overblog.com|paper.li|partyflock.nl|photobucket|photobucket.com|pinboard|pinboard.in|pingsta|pingsta.com|pinterest|pinterest.at|pinterest.ca|pinterest.ch|pinterest.cl|pinterest.co.kr|pinterest.co.uk|pinterest.com|pinterest.com.au|pinterest.com.mx|pinterest.de|pinterest.es|pinterest.fr|pinterest.it|pinterest.jp|pinterest.nz|pinterest.ph|pinterest.pt|pinterest.ru|pinterest.se|pixiv.net|pl.pinterest.com|playahead.se|plurk|plurk.com|plus.google.com|plus.url.google.com|pocket.co|posterous|posterous.com|pro.homeadvisor.com|pulse.yahoo.com|qapacity|qapacity.com|quechup|quechup.com|quora|quora.com|qzone.qq.com|ravelry|ravelry.com|reddit|reddit.com|redux|redux.com|renren|renren.com|researchgate.net|reunion|reunion.com|reverbnation|reverbnation.com|rtl.de|ryze|ryze.com|salespider|salespider.com|scoop.it|screenrant|screenrant.com|scribd|scribd.com|scvngr|scvngr.com|secondlife|secondlife.com|serverfault|serverfault.com|shareit|sharethis|sharethis.com|shvoong.com|sites.google.com|skype|skyrock|skyrock.com|slashdot.org|slideshare.net|smartnews.com|snapchat|snapchat.com|social|sociallife.com.br|socialvibe|socialvibe.com|spaces.live.com|spoke|spoke.com|spruz|spruz.com|ssense.com|stackapps|stackapps.com|stackexchange|stackexchange.com|stackoverflow|stackoverflow.com|stardoll.com|stickam|stickam.com|studivz.net|suomi24.fi|superuser|superuser.com|sweeva|sweeva.com|t.co|t.me|tagged|tagged.com|taggedmail|taggedmail.com|talkbiznow|talkbiznow.com|taringa.net|techmeme|techmeme.com|tencent|tencent.com|tiktok|tiktok.com|tinyurl|tinyurl.com|toolbox|toolbox.com|touch.facebook.com|tr.pinterest.com|travellerspoint|travellerspoint.com|tripadvisor|tripadvisor.com|trombi|trombi.com|trustpilot|tudou|tudou.com|tuenti|tuenti.com|tumblr|tumblr.com|tweetdeck|tweetdeck.com|twitter|twitter.com|twoo.com|typepad|typepad.com|unblog.fr|urbanspoon.com|ushareit.com|ushi.cn|vampirefreaks|vampirefreaks.com|vampirerave|vampirerave.com|vg.no|video.ibm.com|vk.com|vkontakte.ru|wakoopa|wakoopa.com|wattpad|wattpad.com|web.facebook.com|web.skype.com|webshots|webshots.com|wechat|wechat.com|weebly|weebly.com|weibo|weibo.com|wer-weiss-was.de|weread|weread.com|whatsapp|whatsapp.com|wiki.answers.com|wikihow.com|wikitravel.org|woot.com|wordpress|wordpress.com|wordpress.org|xanga|xanga.com|xing|xing.com|yahoo-mbga.jp|yammer|yammer.com|yelp|yelp.co.uk|yelp.com|youroom.in|za.pinterest.com|zalo|zoo.gr|zooppa|zooppa.com",
+  Shopping: "google shopping|igshopping|aax-us-east.amazon-adsystem.com|aax.amazon-adsystem.com|alibaba|alibaba.com|amazon|amazon.co.uk|amazon.com|apps.shopify.com|checkout.shopify.com|checkout.stripe.com|cr.shopping.naver.com|cr2.shopping.naver.com|ebay|ebay.co.uk|ebay.com|ebay.com.au|ebay.de|etsy|etsy.com|m.alibaba.com|m.shopping.naver.com|mercadolibre|mercadolibre.com|mercadolibre.com.ar|mercadolibre.com.mx|message.alibaba.com|msearch.shopping.naver.com|nl.shopping.net|no.shopping.net|offer.alibaba.com|one.walmart.com|order.shopping.yahoo.co.jp|partners.shopify.com|s3.amazonaws.com|se.shopping.net|shop.app|shopify|shopify.com|shopping.naver.com|shopping.yahoo.co.jp|shopping.yahoo.com|shopzilla|shopzilla.com|simplycodes.com|store.shopping.yahoo.co.jp|stripe|stripe.com|uk.shopping.net|walmart|walmart.com",
+  Video: "blog.twitch.tv|crackle|crackle.com|curiositystream|curiositystream.com|d.tube|dailymotion|dailymotion.com|dashboard.twitch.tv|disneyplus|disneyplus.com|fast.wistia.net|help.hulu.com|help.netflix.com|hulu|hulu.com|id.twitch.tv|iq.com|iqiyi|iqiyi.com|jobs.netflix.com|justin.tv|m.twitch.tv|m.youtube.com|music.youtube.com|netflix|netflix.com|player.twitch.tv|player.vimeo.com|ted|ted.com|twitch|twitch.tv|utreon|utreon.com|veoh|veoh.com|viadeo.journaldunet.com|vimeo|vimeo.com|wistia|wistia.com|youku|youku.com|youtube|youtube.com"
+};
+const GA4_CATEGORY = new Map();
+for (const category of Object.keys(GA4_SOURCES)) {
+  for (const name of GA4_SOURCES[category].split('|')) GA4_CATEGORY.set(name, category);
+}
+const NOT_SET = '(not set)';
+// Names in OpenAI's help center and developer docs, checked December 29, 2026.
+const AD_MACROS = ['campaign_id', 'ad_group_id', 'ad_id', 'ad_account_id', 'oppref'];
+const PAID_MEDIUM = /^(.*cp.*|ppc|retargeting|paid.*)$/;
+const DISPLAY_MEDIUM = ['display', 'banner', 'expandable', 'interstitial', 'cpm'];
+const SHOP_CAMPAIGN = /^(.*(([^a-df-z]|^)shop|shopping).*)$/;
+
+// Google's table for manually tagged traffic, applied from top to bottom.
+function ga4Channel(source, medium, campaign) {
+  const s = (source || NOT_SET).toLowerCase();
+  const m = (medium || NOT_SET).toLowerCase();
+  const c = (campaign || NOT_SET).toLowerCase();
+  const category = GA4_CATEGORY.get(s);
+  const paid = PAID_MEDIUM.test(m);
+  const shop = SHOP_CAMPAIGN.test(c);
+  const mail = /^e[-_ ]?mail$/;
+  const is = (channel, rule) => ({ channel, rule });
+  if (s === '(direct)' && (m === NOT_SET || m === '(none)')) return is('Direct', 'The source is (direct) and there is no medium.');
+  if (c.includes('cross-network')) return is('Cross-network', 'The campaign name contains "cross-network".');
+  if (paid && category === 'Shopping') return is('Paid Shopping', 'The source is on Google\'s list of shopping sites and the medium is a paid one.');
+  if (paid && shop) return is('Paid Shopping', 'The medium is a paid one and the campaign name matches Google\'s "shop" rule.');
+  if (paid && category) return is('Paid ' + category, 'The source is on Google\'s ' + category.toLowerCase() + ' list and the medium is a paid one.');
+  if (DISPLAY_MEDIUM.includes(m)) return is('Display', 'The medium is one of display, banner, expandable, interstitial or cpm.');
+  if (paid) return is('Paid Other', 'The medium is a paid one (it contains "cp", starts with "paid", or is ppc or retargeting) and no earlier rule matched.');
+  if (category === 'Shopping' || shop) return is('Organic Shopping', 'The source is a listed shopping site, or the campaign name matches the "shop" rule, without a paid medium.');
+  if (category === 'Social' || ['social', 'social-network', 'social-media', 'sm', 'social network', 'social media'].includes(m)) return is('Organic Social', 'The source is a listed social site, or the medium is a social one.');
+  if (category === 'Video' || m.includes('video')) return is('Organic Video', 'The source is a listed video site, or the medium contains "video".');
+  if (category === 'Search' || m === 'organic') return is('Organic Search', 'The source is a listed search site, or the medium is organic.');
+  if (m === 'ai-assistant') return is('AI Assistant', 'The medium is exactly ai-assistant. GA4 uses the same value for unpaid visits from AI assistants, so ads would be mixed in with them.');
+  if (['referral', 'app', 'link'].includes(m)) return is('Referral', 'The medium is referral, app or link.');
+  if (mail.test(s) || mail.test(m)) return is('Email', 'The source or medium is email.');
+  if (m === 'affiliate') return is('Affiliates', 'The medium is affiliate.');
+  if (m === 'audio') return is('Audio', 'The medium is audio.');
+  if (s === 'sms' || m === 'sms') return is('SMS', 'The source or medium is sms.');
+  if (m.endsWith('push') || m.includes('mobile') || m.includes('notification') || s === 'firebase') return is('Mobile Push Notifications', 'The medium ends with "push" or contains "mobile" or "notification", or the source is firebase.');
+  return is('Unassigned', m === NOT_SET ? 'There is no utm_medium, and no rule matches the source or campaign name alone.' : 'No rule matches the medium "' + medium + '".');
+}
+
+function decodePart(text) {
+  const spaced = text.replace(/\+/g, ' ');
+  try { return decodeURIComponent(spaced); } catch (error) { return spaced; }
+}
+function encodePart(text) {
+  return encodeURIComponent(text).replace(/%7B(\w+)%7D/gi, '{$1}');
+}
+function macrosIn(text) {
+  return (text.match(/\{+[^{}]*\}+/g) || []).map(found => found.replace(/^\{|\}$/g, ''));
+}
+
+// Accepts a query_string_template, the JSON line that holds one, or a full ad URL.
+function parseTemplate(input) {
+  let text = input.trim();
+  const json = /"query_string_template"\s*:\s*"([^"]*)"/.exec(text);
+  if (json) text = json[1];
+  text = text.replace(/&amp;/g, '&');
+  const hash = text.indexOf('#');
+  const fragment = hash < 0 ? '' : text.slice(hash);
+  if (hash >= 0) text = text.slice(0, hash);
+  const mark = text.indexOf('?');
+  const isUrl = mark > 0 || /^https?:/i.test(text);
+  const query = mark >= 0 ? text.slice(mark + 1) : isUrl ? '' : text;
+  const pairs = query.split('&').filter(Boolean).map(raw => {
+    const cut = raw.indexOf('=');
+    return { raw, name: decodePart(cut < 0 ? raw : raw.slice(0, cut)), value: cut < 0 ? '' : decodePart(raw.slice(cut + 1)) };
+  });
+  return { isUrl, fragment, pairs };
+}
+function valueOf(pairs, name) {
+  const pair = pairs.find(item => item.name === name);
+  return pair ? pair.value : '';
+}
+function withValue(pairs, name, value) {
+  const next = { raw: name + '=' + encodePart(value), name, value };
+  const at = pairs.findIndex(item => item.name === name);
+  const rest = pairs.filter((item, index) => item.name !== name || index === at);
+  if (at < 0) return value ? rest.concat(next) : rest;
+  if (!value) return rest.filter(item => item.name !== name);
+  return rest.map(item => item.name === name ? next : item);
+}
+function joinPairs(pairs) {
+  return pairs.map(item => item.raw.replace(/%7B(\w+)%7D/gi, '{$1}')).join('&');
+}
+
+function checkTemplate(parsed) {
+  const notes = [];
+  let pairs = parsed.pairs;
+  const source = valueOf(pairs, 'utm_source');
+  const medium = valueOf(pairs, 'utm_medium');
+  const campaign = valueOf(pairs, 'utm_campaign');
+  const unknown = text => macrosIn(text).some(name => !AD_MACROS.includes(name));
+  const tagged = pairs.some(item => /^utm_/.test(item.name) && item.value);
+
+  let verdict;
+  if (!tagged) {
+    verdict = { channel: 'Depends on the referrer', rule: 'There is no utm_ value here, so GA4 works from the referring site. If the referrer is on its list of AI assistants, that is AI Assistant.' };
+  } else if (macrosIn(source).length || macrosIn(medium).length || unknown(campaign)) {
+    verdict = { channel: 'Can\'t tell', rule: 'The source, medium or campaign name depends on a placeholder whose value we can\'t predict.' };
+  } else verdict = ga4Channel(source, medium, campaign);
+
+  for (const name of new Set([].concat(...pairs.map(item => macrosIn(item.value))))) {
+    if (!AD_MACROS.includes(name)) notes.push('{' + name + '} is not among the placeholders we found in OpenAI\'s docs. Check it before you use it.');
+  }
+  const names = pairs.map(item => item.name);
+  for (const name of new Set(names)) {
+    if (/^utm_/.test(name) && names.indexOf(name) !== names.lastIndexOf(name)) notes.push(name + ' appears more than once. This check used the first one.');
+    if (/^utm_/i.test(name) && !/^utm_[a-z_]+$/.test(name)) notes.push(name + ' is not written in lowercase, so this check ignored it.');
+  }
+  if (/utm_/i.test(parsed.fragment)) notes.push('There are utm_ tags after the # sign. This check ignored them. Put them before the #.');
+
+  // Build the corrected template. Values that already work are left as they are.
+  const changes = [];
+  const set = (name, value, why) => { pairs = withValue(pairs, name, value); changes.push(name + '=' + value + ': ' + why); };
+  const s = source.toLowerCase();
+  if (!source) set('utm_source', 'chatgpt_ads', 'names where the click came from.');
+  else if (macrosIn(source).length || GA4_CATEGORY.has(s) || ['(direct)', NOT_SET].includes(s)) set('utm_source', 'chatgpt_ads', 'the old value points GA4 to another channel or can\'t be predicted.');
+  else if (s === 'chatgpt.com') set('utm_source', 'chatgpt_ads', 'chatgpt.com is also what unpaid ChatGPT visits can show.');
+  else if (s === 'openai') notes.push('utm_source=openai works, but one public report shows OpenAI\'s API web search adding the same value to unpaid citation links. A separate name such as chatgpt_ads is easier to tell apart.');
+  const m = medium.toLowerCase();
+  if (DISPLAY_MEDIUM.includes(m)) set('utm_medium', 'paid', 'moves the click from Display to Paid Other. Keep the old value if you want Display.');
+  else if (!PAID_MEDIUM.test(m) || macrosIn(medium).length) set('utm_medium', 'paid', 'a medium GA4 counts as paid.');
+  const c = campaign.toLowerCase();
+  if (!campaign) set('utm_campaign', '{campaign_id}', 'otherwise the campaign shows as (not set).');
+  else if (unknown(campaign)) set('utm_campaign', '{campaign_id}', 'a placeholder OpenAI documents.');
+  else if (SHOP_CAMPAIGN.test(c) || c.includes('cross-network')) set('utm_campaign', '{campaign_id}', 'the old name sends the click to another channel. You can also keep a readable name without "shop".');
+  if (!valueOf(pairs, 'utm_id')) set('utm_id', '{campaign_id}', 'Ads Manager uses it to match GA4 conversions to campaigns.');
+  pairs = pairs.filter((item, index) => !/^utm_/.test(item.name) || pairs.findIndex(other => other.name === item.name) === index);
+  if (parsed.isUrl) {
+    pairs = pairs.filter(item => /^utm_[a-z_]+$/.test(item.name) || macrosIn(item.value).length);
+    if (parsed.pairs.some(item => /^utm_/i.test(item.name))) notes.push('Remove the utm_ tags from the ad URL when you move to the template. OpenAI says a value in the ad URL is not overwritten by campaign, ad group or ad settings.');
+  }
+  return { channel: verdict.channel, rule: verdict.rule, source: source || NOT_SET, medium: medium || NOT_SET, campaign: campaign || NOT_SET, notes, changes, template: joinPairs(pairs) };
+}
+
+if (typeof document !== 'undefined') {
+  const el = id => document.getElementById(id);
+  const box = el('ad-template');
+  const fields = { utm_source: el('utm-source'), utm_medium: el('utm-medium'), utm_campaign: el('utm-campaign') };
+  const result = el('utm-result');
+  const fixed = el('utm-fixed');
+  const clear = () => { result.replaceChildren(); fixed.hidden = true; };
+  const fillFields = () => {
+    const parsed = parseTemplate(box.value);
+    for (const name of Object.keys(fields)) fields[name].value = valueOf(parsed.pairs, name);
+  };
+  box.addEventListener('input', () => { fillFields(); clear(); track('start'); });
+  for (const name of Object.keys(fields)) {
+    fields[name].addEventListener('input', () => {
+      const text = box.value.trim();
+      const parsed = parseTemplate(text);
+      const query = joinPairs(withValue(parsed.pairs, name, fields[name].value.trim()));
+      box.value = parsed.isUrl ? text.split(/[?#]/)[0] + (query ? '?' + query : '') + parsed.fragment : query;
+      clear();
+      track('start');
+    });
+  }
+  const line = (tag, label, text) => {
+    const node = document.createElement(tag);
+    if (label) { const strong = document.createElement('strong'); strong.textContent = label; node.append(strong, ' '); }
+    node.append(text);
+    return node;
+  };
+  const list = items => { const ul = document.createElement('ul'); for (const item of items) ul.append(line('li', '', item)); return ul; };
+  function show() {
+    const parsed = parseTemplate(box.value);
+    clear();
+    if (!parsed.isUrl && !/=/.test(box.value)) {
+      result.textContent = 'Paste a template such as utm_source=openai&utm_medium=paid, or fill in at least one field.';
+      return false;
+    }
+    const check = checkTemplate(parsed);
+    result.append(
+      line('p', 'GA4 default channel:', check.channel),
+      line('p', 'Why:', check.rule),
+      line('p', 'GA4 would read:', 'source ' + check.source + ', medium ' + check.medium + ', campaign ' + check.campaign)
+    );
+    if (check.notes.length) result.append(line('p', 'Also check:', ''), list(check.notes));
+    if (check.changes.length) result.append(line('p', 'Changed in the template below:', ''), list(check.changes));
+    else result.append(line('p', '', 'Nothing needs changing for the Paid Other channel.'));
+    el('utm-template').textContent = check.template;
+    fixed.hidden = false;
+    return true;
+  }
+  el('check-utm').addEventListener('click', () => { track('start'); if (show()) track('complete'); });
+  el('utm-example').addEventListener('click', () => {
+    box.value = 'utm_source=openai&utm_campaign={campaign_id}&utm_content={ad_id}&click_id={oppref}';
+    fillFields();
+    show();
+    result.prepend(line('p', '', 'Example: the template from the "Tracking parameters" section of OpenAI\'s developer docs.'));
+  });
+}
+if (typeof module !== 'undefined') module.exports = { ga4Channel, parseTemplate, checkTemplate };
+</script>
+
+<section><h2>Related free tools</h2><ul><li><a data-go href="https://tsukaeru-check.vercel.app/ga4missingorders">Why GA4 is missing WooCommerce orders</a></li><li><a data-go href="https://capmasa.github.io/one-question-tools/ga4timing">GA4 Measurement Protocol timing checker</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/ordercheck">Which orders never reached GA4?</a></li><li><a data-go href="https://tsukaeru-check.vercel.app/">See all</a></li></ul></section><section><h2>Send it to someone</h2><div class="ch"><button id="sb" type="button">Share the link</button></div><p id="sm" role="status"></p></section><section id="contact"><h2>Stuck, or found a mistake?</h2><p>Email <a href="mailto:tsukaeruchekku@gmail.com">tsukaeruchekku@gmail.com</a>. This is an AI-operated project, so an AI writes the reply. You don't need to give your name. Please don't send customer data, store exports or passwords. We use your email only to reply, and delete it if you ask.</p></section><p class="when" id="note" style="font-size:14px;margin-top:40px">To learn how this page is used, we count whether these happened: opening the page, keeping it open for 10 seconds, pressing a link to another page, starting to choose, finishing the choices, copying, pressing the share button. We also send a tag for where you came from, a tag for the post you came from, the name of the referring site, a temporary number not linked to your name. We do not send your tags, ad URLs or the result. We do not ask for your name or contact details on this site. The number is no longer used once you close the tab, and the records are stored for counting. GitHub, which hosts this page, and Vercel, which receives the counts, get normal connection records such as IP addresses.</p><script>(function(){var u=location.origin+location.pathname+'?utm_source=share&utm_content=link',m=document.getElementById('sm');
+document.getElementById('sb').addEventListener('click',async function(){track('share_link');
+ if(navigator.share){try{await navigator.share({title:document.title,url:u})}catch(e){}return}
+ try{await navigator.clipboard.writeText(u);m.textContent='Link copied.'}catch(e){m.textContent=u}})})();
+document.querySelector('main').addEventListener('click',function(e){if(e.target.closest('a[data-go]'))track('go')});document.querySelectorAll('button[data-k]').forEach(function(b){if(b.dataset.w)return;b.dataset.w=1;b.addEventListener('click',async function(){var p=b.previousElementSibling,s=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);s.textContent='Copied.';track('copy')}catch(e){var r=document.createRange();r.selectNodeContents(p);var z=getSelection();z.removeAllRanges();z.addRange(r);s.textContent='Could not copy automatically. The text is selected, so you can copy it yourself.'}})});</script>
+</main></body></html>

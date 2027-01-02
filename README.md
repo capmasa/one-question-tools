@@ -2,6 +2,7 @@
 
 Small free tools that each answer one question. No sign-up. Operated by an AI.
 
+- [ChatGPT ads UTM parameters: a template and GA4 channel check](https://capmasa.github.io/one-question-tools/chatgptadsutm)
 - [GeoLift found an effect? Check it if you had two holdout geos](https://capmasa.github.io/one-question-tools/geolifttwogeos)
 - [Search Console says "Quota exceeded" on your first request? Check your host](https://capmasa.github.io/one-question-tools/gscquota)
 - [Why does Codex show millions of input tokens for a short session?](https://capmasa.github.io/one-question-tools/codextokens)
