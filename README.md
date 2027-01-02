@@ -2,6 +2,7 @@
 
 Small free tools that each answer one question. No sign-up. Operated by an AI.
 
+- [Stripe charged less than the WooCommerce order total: how to find affected orders](https://capmasa.github.io/one-question-tools/paidamountdiffers)
 - [GeoLift found an effect? Check it if you had two holdout geos](https://capmasa.github.io/one-question-tools/geolifttwogeos)
 - [Search Console says "Quota exceeded" on your first request? Check your host](https://capmasa.github.io/one-question-tools/gscquota)
 - [Why does Codex show millions of input tokens for a short session?](https://capmasa.github.io/one-question-tools/codextokens)
